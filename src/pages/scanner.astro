@@ -1,0 +1,240 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { RETIRING_VOICES, LEGACY_PREMADE_VOICES } from '../data/retiring-voices';
+import { VOICE_BY_SLUG } from '../data/voices';
+import { SITE } from '../data/site';
+
+const scannerDataset = [
+  ...RETIRING_VOICES.map((r) => ({
+    voiceId: r.voiceId,
+    name: r.name,
+    severity: 'critical_dec31',
+    cutoff: r.cutoffDate,
+    replacementName: r.infinity.name,
+    replacementId: r.infinity.voiceId,
+    guidePath: `/replace/${r.slug}`,
+    upgrades: r.recommendedUpgradeSlugs
+      .map((s) => VOICE_BY_SLUG.get(s))
+      .filter((v): v is NonNullable<typeof v> => Boolean(v))
+      .map((v) => ({
+        slug: v.slug,
+        shortName: v.shortName,
+        voiceId: v.voiceId,
+        wpm: v.measuredWpm,
+        quality: v.qualityTier,
+        audio: v.previewAudio,
+        shareUrl: v.shareUrl,
+      })),
+  })),
+  ...LEGACY_PREMADE_VOICES.map((leg) => ({
+    voiceId: leg.voiceId,
+    name: leg.name,
+    severity: 'legacy_premade',
+    cutoff: 'Legacy pre-2025 premade',
+    replacementName: leg.suggestedInfinityName,
+    replacementId: leg.suggestedInfinityId,
+    guidePath: '/dec-31',
+    upgrades: leg.upgradeSlugs
+      .map((s) => VOICE_BY_SLUG.get(s))
+      .filter((v): v is NonNullable<typeof v> => Boolean(v))
+      .map((v) => ({
+        slug: v.slug,
+        shortName: v.shortName,
+        voiceId: v.voiceId,
+        wpm: v.measuredWpm,
+        quality: v.qualityTier,
+        audio: v.previewAudio,
+        shareUrl: v.shareUrl,
+      })),
+  })),
+];
+---
+
+<BaseLayout
+  title="ElevenLabs Dec 31 Voice ID Scanner (Code, .env, n8n, Vapi JSON)"
+  description="Paste any Python, JS/TS, .env, Vapi, Retell, or n8n workflow JSON to detect retiring Dec 31, 2026 ElevenLabs Default Voice IDs and auto-generate safe Infinity replacements. Runs 100% locally in your browser."
+  canonicalPath="/scanner"
+>
+  <section class="hero" style="padding-bottom:20px;">
+    <div class="container">
+      <div class="eyebrow eyebrow-amber">100% Client-Side · Your Code Never Leaves Your Browser</div>
+      <h1>ElevenLabs Dec 31 Voice ID Scanner</h1>
+      <p class="hero-sub">
+        Paste any code file, <span class="mono">.env</span>, Vapi/Retell config, or n8n workflow JSON. Instantly spots all <strong>19 retiring Dec 31 Default Voice IDs</strong> + <strong>9 legacy premade IDs</strong>, outputs drop-in official Infinity replacements, and lets you audition curated Voice Library upgrades inline.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:10px;">
+    <div class="container">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <strong>Paste Code, .env, or n8n JSON</strong>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary btn-sm" id="load-sample-btn">Load Sample Config</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="clear-btn">Clear</button>
+            <button type="button" class="btn btn-amber btn-sm" id="scan-btn">Scan Voice IDs</button>
+          </div>
+        </div>
+        <textarea
+          id="scanner-textarea"
+          class="scanner-input"
+          placeholder={`Paste your Python, TypeScript, .env, Vapi JSON, or n8n export here...\n\nExample:\nELEVENLABS_VOICE_ID=nPczCjzI2devNBz1zQrb\nDEFAULT_SHORTS_VOICE="TX3LPaxmHKxFdv7VOQHJ"`}
+        ></textarea>
+        <div style="font-size:0.82rem; color:var(--text-dim);">
+          Prefer terminal? Run <span class="mono" style="color:var(--cyan);">npx {SITE.cliPackage} .</span> across an entire repository locally.
+        </div>
+      </div>
+
+      <div id="scan-results" style="margin-top:20px;"></div>
+    </div>
+  </section>
+
+  <script id="scanner-data" type="application/json" set:html={JSON.stringify(scannerDataset)} />
+
+  <script is:inline>
+    (() => {
+      const db = JSON.parse(document.getElementById('scanner-data').textContent || '[]');
+      const textarea = document.getElementById('scanner-textarea');
+      const resultsEl = document.getElementById('scan-results');
+      const scanBtn = document.getElementById('scan-btn');
+      const sampleBtn = document.getElementById('load-sample-btn');
+      const clearBtn = document.getElementById('clear-btn');
+
+      const SAMPLE = `# Sample .env / n8n / Vapi config with retiring ElevenLabs IDs
+NARRATOR_VOICE_ID=nPczCjzI2devNBz1zQrb   # Brian (retires Dec 31, 2026)
+SHORTS_VOICE_ID="TX3LPaxmHKxFdv7VOQHJ"   # Liam (retires Dec 31, 2026)
+SUPPORT_VOICE_ID="cjVigY5qzO86Huf0OWal"  # Eric (retires Dec 31, 2026)
+LEGACY_ADAM_ID="pNInz6obpgDQGcFmaJgB"    # Adam (legacy pre-2025)`;
+
+      function esc(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function runScan() {
+        const text = textarea.value || '';
+        if (!text.trim()) {
+          resultsEl.innerHTML = '';
+          return;
+        }
+        const lines = text.split(/\r?\n/);
+        let patched = text;
+        const hits = [];
+
+        for (const item of db) {
+          if (!text.includes(item.voiceId)) continue;
+          const lineNums = [];
+          let count = 0;
+          lines.forEach((ln, i) => {
+            if (ln.includes(item.voiceId)) {
+              lineNums.push(i + 1);
+              count += ln.split(item.voiceId).length - 1;
+            }
+          });
+          patched = patched.split(item.voiceId).join(item.replacementId);
+          hits.push({ ...item, lineNums, count });
+        }
+
+        if (window.__aivoicedbTrack) {
+          window.__aivoicedbTrack('scanner_run', { hits: hits.length });
+        }
+
+        if (hits.length === 0) {
+          resultsEl.innerHTML = `
+            <div class="note-box good">
+              <h3 style="color:#6ee7b7;">All Clear — 0 Deprecated ElevenLabs Voice IDs Found</h3>
+              <p style="margin:6px 0 0; color:var(--text-muted); font-size:0.9rem;">
+                None of the 19 retiring Dec 31, 2026 Default Voice IDs or 9 legacy premade IDs appeared in your pasted text.
+              </p>
+            </div>`;
+          return;
+        }
+
+        const cardsHtml = hits
+          .map(
+            (h) => `
+          <div class="card" style="border-color:rgba(244,63,94,0.4);">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <div>
+                <span class="badge ${h.severity === 'critical_dec31' ? 'badge-rose' : 'badge-amber'}">
+                  ${h.severity === 'critical_dec31' ? 'Retires Dec 31, 2026' : 'Legacy Premade'}
+                </span>
+                <strong style="margin-left:8px; color:#fff; font-size:1.05rem;">${esc(h.name)}</strong>
+                <span class="mono" style="margin-left:8px; color:#fda4af; font-size:0.8rem;">${esc(h.voiceId)}</span>
+              </div>
+              <span class="mono" style="font-size:0.78rem; color:var(--text-muted);">
+                ${h.count} match${h.count > 1 ? 'es' : ''} · line${h.lineNums.length > 1 ? 's' : ''} ${h.lineNums.join(', ')}
+              </span>
+            </div>
+
+            <div class="id-row">
+              <span class="id-code">
+                Official Free-Tier Swap: <strong style="color:#6ee7b7;">${esc(h.replacementName)}</strong> → ${esc(h.replacementId)}
+              </span>
+              <button type="button" class="copy-btn" data-copy="${esc(h.replacementId)}" data-copy-label="Copied official ${esc(h.replacementName)} ID">Copy ∞ ID</button>
+            </div>
+
+            <div style="font-size:0.84rem; color:var(--text-muted);">
+              <strong>Audition paid Voice Library upgrades:</strong>
+              <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
+                ${h.upgrades
+                  .map(
+                    (u) => `
+                  <div style="display:inline-flex; align-items:center; gap:6px; background:#0a0e17; border:1px solid var(--border); border-radius:8px; padding:5px 8px;">
+                    <button type="button" class="play-btn" style="width:26px;height:26px;font-size:0.68rem;" data-audio-src="${esc(u.audio)}" aria-label="Play ${esc(u.shortName)}">▶</button>
+                    <a href="/voices/${esc(u.slug)}" style="font-weight:600; font-size:0.82rem;">${esc(u.shortName)}</a>
+                    <span class="mono" style="font-size:0.72rem; color:var(--text-dim);">${u.wpm} WPM</span>
+                    <button type="button" class="copy-btn" data-copy="${esc(u.voiceId)}" data-copy-label="Copied ${esc(u.shortName)} Voice ID">Copy ID</button>
+                  </div>`
+                  )
+                  .join('')}
+              </div>
+            </div>
+            <div>
+              <a href="${esc(h.guidePath)}" style="font-size:0.84rem;">Open full ${esc(h.name)} migration guide &rarr;</a>
+            </div>
+          </div>`
+          )
+          .join('');
+
+        resultsEl.innerHTML = `
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div class="note-box skip">
+              <h3 style="color:#fda4af;">Found ${hits.length} Deprecated Voice ID${hits.length > 1 ? 's' : ''}</h3>
+              <p style="margin:4px 0 0; font-size:0.9rem; color:var(--text-muted);">
+                Auto-patched version below swaps each ID to ElevenLabs' official free-tier safe Infinity replacement.
+              </p>
+            </div>
+            ${cardsHtml}
+            <div class="card card-highlight">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+                <strong>Auto-Patched Output (Official Infinity Free-Tier Safe)</strong>
+                <button type="button" class="btn btn-primary btn-sm" id="copy-patched-btn">Copy Patched Output</button>
+              </div>
+              <div class="code-block"><pre id="patched-pre">${esc(patched)}</pre></div>
+            </div>
+          </div>`;
+
+        document.getElementById('copy-patched-btn')?.addEventListener('click', () => {
+          navigator.clipboard.writeText(patched).then(() => {
+            if (window.__aivoicedbToast) window.__aivoicedbToast('Copied patched code with Infinity IDs!');
+          });
+        });
+      }
+
+      scanBtn?.addEventListener('click', runScan);
+      textarea?.addEventListener('input', () => {
+        clearTimeout(window.__scanDebounce);
+        window.__scanDebounce = setTimeout(runScan, 180);
+      });
+      sampleBtn?.addEventListener('click', () => {
+        textarea.value = SAMPLE;
+        runScan();
+      });
+      clearBtn?.addEventListener('click', () => {
+        textarea.value = '';
+        resultsEl.innerHTML = '';
+      });
+    })();
+  </script>
+</BaseLayout>

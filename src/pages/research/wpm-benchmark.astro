@@ -1,0 +1,167 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { VOICES, formatCount } from '../../data/voices';
+import { SITE } from '../../data/site';
+
+const byWpm = [...VOICES].sort((a, b) => b.measuredWpm - a.measuredWpm);
+const avgWpm = Math.round(VOICES.reduce((s, v) => s + v.measuredWpm, 0) / VOICES.length);
+const fastest = byWpm[0];
+const slowest = byWpm[byWpm.length - 1];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Dataset',
+  name: 'Measured Speaking Rates (WPM) Across 17 ElevenLabs Voice Library Voices',
+  description:
+    'Empirical words-per-minute (WPM) benchmark comparing 17 ElevenLabs Voice Library voices from 125 WPM whispered ASMR up to 215 WPM short-form creator narration.',
+  url: `${SITE.url}/research/wpm-benchmark`,
+  dateModified: SITE.lastVerified,
+  creator: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  distribution: {
+    '@type': 'DataDownload',
+    encodingFormat: 'application/json',
+    contentUrl: `${SITE.url}/voices.json`,
+  },
+};
+---
+
+<BaseLayout
+  title="ElevenLabs Words Per Minute (WPM) Benchmark Research — 17 Voices Measured (Dec 2026)"
+  description="Original measured speaking rate (WPM) dataset across 17 ElevenLabs Voice Library voices (125–215 WPM), showing which pace fits Shorts, Vapi agents, documentaries, and audiobooks."
+  canonicalPath="/research/wpm-benchmark"
+  markdownTwin="/research/wpm-benchmark.md"
+  jsonLd={jsonLd}
+>
+  <section class="hero" style="padding-bottom:20px;">
+    <div class="container">
+      <div style="margin-bottom:12px; font-size:0.85rem; color:var(--ink-2);">
+        <a href="/">&larr; Home</a> · <a href="/research/wpm-benchmark.md">Markdown (.md)</a> · <a href="/voices.json">Raw JSON</a>
+      </div>
+      <div class="eyebrow">Original Data Study · Verified {SITE.lastVerified}</div>
+      <h1>Measured Speaking Rates (WPM) Across 17 ElevenLabs Voices</h1>
+      <p class="hero-sub">
+        Natural ElevenLabs voice speeds vary by over <strong>72%</strong> — from <strong>{slowest.measuredWpm} WPM</strong> ({slowest.shortName}, close-mic ASMR) up to <strong>{fastest.measuredWpm} WPM</strong> ({fastest.shortName}, viral Shorts hook). Choosing a voice whose native pace matches your format eliminates robotic time-stretching.
+      </p>
+      <div class="stats-strip">
+        <div class="stat-box">
+          <div class="stat-val">{avgWpm} WPM</div>
+          <div class="stat-lbl">Portfolio Mean Pace</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" style="color:var(--cyan);">{fastest.measuredWpm} WPM</div>
+          <div class="stat-lbl">Fastest ({fastest.shortName} &amp; Aries)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" style="color:var(--amber);">{slowest.measuredWpm} WPM</div>
+          <div class="stat-lbl">Slowest ({slowest.shortName} ASMR)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">160–185</div>
+          <div class="stat-lbl">Sweet Spot: Agents &amp; Books</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:10px;">
+    <div class="container">
+      <div class="card" style="margin-bottom:22px;">
+        <h2 style="font-size:1.3rem;">Visual WPM Distribution (Fastest to Slowest)</h2>
+        <div style="display:flex; flex-direction:column; gap:10px; margin-top:6px;">
+          {byWpm.map((v) => {
+            const pct = Math.round((v.measuredWpm / 225) * 100);
+            const band =
+              v.measuredWpm >= 200
+                ? 'linear-gradient(90deg, var(--cyan), var(--brand))'
+                : v.measuredWpm >= 170
+                  ? 'linear-gradient(90deg, var(--emerald), var(--cyan))'
+                  : 'linear-gradient(90deg, var(--amber), #f97316)';
+            return (
+              <div style="display:grid; grid-template-columns:130px 1fr 78px; align-items:center; gap:12px;">
+                <a href={`/voices/${v.slug}`} style="font-weight:600; font-size:0.88rem; color:var(--ink);">{v.shortName}</a>
+                <div style="height:12px; background:var(--well); border:1px solid var(--line-strong); border-radius:999px; overflow:hidden;">
+                  <div style={`width:${pct}%; height:100%; background:${band}; border-radius:999px;`} />
+                </div>
+                <span class="mono" style="font-size:0.8rem; color:var(--ink-2); text-align:right;">{v.measuredWpm} WPM</span>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Voice</th>
+              <th>Preview</th>
+              <th>Measured WPM</th>
+              <th>1,000-Word Script</th>
+              <th>45s Short Budget</th>
+              <th>Quality</th>
+              <th>Saves</th>
+              <th>Voice ID</th>
+            </tr>
+          </thead>
+          <tbody>
+            {byWpm.map((v) => {
+              const minsFor1k = 1000 / v.measuredWpm;
+              const m = Math.floor(minsFor1k);
+              const s = Math.round((minsFor1k - m) * 60);
+              const words45 = Math.round((45 / 60) * v.measuredWpm);
+              return (
+                <tr>
+                  <td>
+                    <a href={`/voices/${v.slug}`} style="font-weight:700; color:var(--ink);">{v.shortName}</a>
+                    <div style="font-size:0.75rem; color:var(--ink-3);">{v.primaryUseCase}</div>
+                  </td>
+                  <td>
+                    <button
+                      type="button"
+                      class="play-btn"
+                      style="width:30px;height:30px;font-size:0.72rem;"
+                      data-audio-src={v.previewAudio}
+                      data-audio-label={`${v.shortName} (${v.measuredWpm} WPM)`}
+                      data-audio-vid={v.voiceId}
+                      data-audio-share={v.shareUrl}
+                      aria-label={`Play ${v.shortName}`}
+                    >
+                      ▶
+                    </button>
+                  </td>
+                  <td class="mono" style="font-weight:700;">{v.measuredWpm}</td>
+                  <td class="mono">{m}m {String(s).padStart(2, '0')}s</td>
+                  <td class="mono">~{words45} words</td>
+                  <td><span class:list={['badge', v.qualityTier === 'HQ' ? 'badge-hq' : 'badge-cyan']}>{v.qualityTier}</span></td>
+                  <td class="mono">{formatCount(v.addsCount)}</td>
+                  <td class="mono" style="font-size:0.76rem;">
+                    {v.voiceId}{' '}
+                    <button type="button" class="copy-btn" data-copy={v.voiceId} data-copy-label={`Copied ${v.shortName} ID`}>Copy</button>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card" style="margin-top:22px;">
+        <h2 style="font-size:1.2rem;">Methodology &amp; Citation</h2>
+        <p style="margin:0; font-size:0.9rem; color:var(--ink-2);">
+          Each WPM figure was measured directly from the voice’s official ElevenLabs studio preview MP3 (`ffprobe` exact container duration divided into spoken word count with numerals expanded to spoken words). Actual output speed varies by ±8% depending on punctuation density, stability, and the ElevenLabs `speed` parameter.
+        </p>
+        <div class="id-row">
+          <span class="id-code">Source: AIVoiceDB, "Measured Speaking Rates (WPM) Across 17 ElevenLabs Voices", {SITE.url}/research/wpm-benchmark ({SITE.lastVerified})</span>
+          <button
+            type="button"
+            class="copy-btn"
+            data-copy={`AIVoiceDB, "Measured Speaking Rates (WPM) Across 17 ElevenLabs Voices", ${SITE.url}/research/wpm-benchmark (${SITE.lastVerified})`}
+            data-copy-label="Copied citation"
+          >
+            Copy Citation
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

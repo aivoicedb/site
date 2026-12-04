@@ -1,0 +1,163 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import VoiceCard from '../../components/VoiceCard.astro';
+import { GUIDES, type BuyerGuide } from '../../data/guides';
+import { VOICE_BY_SLUG, type VoiceProfile } from '../../data/voices';
+import { SITE } from '../../data/site';
+
+export function getStaticPaths() {
+  return GUIDES.map((guide) => ({
+    params: { slug: guide.slug },
+    props: { guide },
+  }));
+}
+
+interface Props {
+  guide: BuyerGuide;
+}
+
+const { guide } = Astro.props;
+const primary = VOICE_BY_SLUG.get(guide.primaryPickSlug);
+const runnerUps = guide.runnerUpSlugs
+  .map((s) => VOICE_BY_SLUG.get(s))
+  .filter((v): v is VoiceProfile => Boolean(v));
+const allCompareSlugs = [guide.primaryPickSlug, ...guide.runnerUpSlugs].slice(0, 4).join(',');
+const relatedGuides = GUIDES.filter((g) => g.slug !== guide.slug && g.category === guide.category).slice(0, 4);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: guide.title,
+      description: guide.description,
+      url: `${SITE.url}/guides/${guide.slug}`,
+      dateModified: SITE.lastVerified,
+      publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+    },
+    ...(guide.faqs.length
+      ? [
+          {
+            '@type': 'FAQPage',
+            mainEntity: guide.faqs.map((f) => ({
+              '@type': 'Question',
+              name: f.q,
+              acceptedAnswer: { '@type': 'Answer', text: f.a },
+            })),
+          },
+        ]
+      : []),
+  ],
+};
+---
+
+<BaseLayout
+  title={guide.title}
+  description={guide.description}
+  canonicalPath={`/guides/${guide.slug}`}
+  markdownTwin={`/guides/${guide.slug}.md`}
+  jsonLd={jsonLd}
+>
+  <section class="hero" style="padding-bottom:20px;">
+    <div class="container">
+      <div style="margin-bottom:12px; font-size:0.86rem; color:var(--ink-2);">
+        <a href="/guides">&larr; All {GUIDES.length} Guides</a> · <a href={`/guides/${guide.slug}.md`}>Markdown (.md)</a>
+      </div>
+      <div class="badges" style="margin-bottom:12px;">
+        <span class="badge badge-cyan">{guide.category}</span>
+        <span class="badge badge-hq">Model: {guide.recommendedModel}</span>
+        <span class="badge">{guide.targetAudience}</span>
+      </div>
+      <h1>{guide.title}</h1>
+      <p class="hero-sub">{guide.subtitle}</p>
+      <div class="hero-actions">
+        <a href={`/compare?voices=${allCompareSlugs}`} class="btn btn-primary">
+          Compare All Picks Side-by-Side &rarr;
+        </a>
+        <a href="/tools/wpm-calculator" class="btn btn-secondary">Calculate Script Length</a>
+        <a href="/templates" class="btn btn-secondary">Copy-Paste Templates</a>
+      </div>
+    </div>
+  </section>
+
+  {primary && (
+    <section class="section" style="padding-top:10px;">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>#1 Recommended Pick</h2>
+            <p>Play studio audio inline and copy the exact 20-char Voice ID immediately.</p>
+          </div>
+        </div>
+        <div style="max-width:580px;">
+          <VoiceCard voice={primary} highlight />
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Strong Alternatives to Audition</h2>
+          <p>Different pacing (WPM) and vocal textures tailored for the same workflow.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        {runnerUps.map((v) => <VoiceCard voice={v} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="two-col-notes">
+        <div class="note-box good">
+          <h3 style="color:#34d399;">What Matters Most for {guide.shortTitle}</h3>
+          <ul>
+            {guide.keyCriteria.map((c) => <li>{c}</li>)}
+            {guide.tips.map((t) => <li>{t}</li>)}
+          </ul>
+        </div>
+        <div class="note-box skip">
+          <h3 style="color:#fb7185;">Mistakes to Avoid</h3>
+          <ul>
+            {guide.avoidMistakes.map((m) => <li>{m}</li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {guide.faqs.length > 0 && (
+    <section class="section" style="padding-top:8px;">
+      <div class="container">
+        <h2 style="font-size:1.4rem; margin-bottom:14px;">Frequently Asked Questions</h2>
+        <div class="faq-list">
+          {guide.faqs.map((f) => (
+            <details class="faq-item" open>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {relatedGuides.length > 0 && (
+    <section class="section" style="padding-top:8px;">
+      <div class="container">
+        <div class="card">
+          <h2 style="font-size:1.2rem;">Related Guides</h2>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            {relatedGuides.map((rg) => (
+              <a href={`/guides/${rg.slug}`} class="chip" style="text-decoration:none;">{rg.shortTitle} &rarr;</a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>

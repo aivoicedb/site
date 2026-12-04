@@ -1,0 +1,168 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { RETIRING_VOICES, LEGACY_PREMADE_VOICES } from '../data/retiring-voices';
+import { VOICE_BY_SLUG, type VoiceProfile } from '../data/voices';
+import { SITE } from '../data/site';
+
+function getUpgrades(slugs: string[]): VoiceProfile[] {
+  return slugs.map((s) => VOICE_BY_SLUG.get(s)).filter((v): v is VoiceProfile => Boolean(v));
+}
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'When do ElevenLabs Default voices stop working?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'ElevenLabs is retiring all 19 legacy Default voices (including Brian, Liam, Sarah, George, Roger, Chris, Eric, Will, Bill, and Daniel) on December 31, 2026. Hardcoded API calls, n8n workflows, Vapi/Retell agents, and Studio templates using those IDs must migrate before that date.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'What are the free-tier safe replacements for retiring ElevenLabs Default voices?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'ElevenLabs recommends migrating free-tier and open-source defaults to its Infinity (∞) voices (such as Sawyer for Brian, Lawrence for Liam, Talia for Sarah, and Darian for Roger), which carry an infinite notice period.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'How can I check if my codebase or n8n workflow uses retiring ElevenLabs Voice IDs?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: `Paste your code, .env, or n8n workflow JSON into ${SITE.url}/scanner, run npx ${SITE.cliPackage} . locally, or connect the free zero-key MCP server at ${SITE.mcpEndpoint}.`,
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="ElevenLabs Dec 31, 2026 Default Voice Cutoff — All 19 Replacement Voice IDs"
+  description="Complete migration table for all 19 ElevenLabs Default voices retiring December 31, 2026: official free-tier Infinity replacement IDs, playable audio, paid Voice Library upgrades, and instant code scanner."
+  canonicalPath="/dec-31"
+  markdownTwin="/dec-31.md"
+  jsonLd={faqJsonLd}
+>
+  <section class="hero" style="padding-bottom:20px;">
+    <div class="container">
+      <div class="eyebrow eyebrow-amber">Deadline: December 31, 2026 · Complete Migration Table</div>
+      <h1>ElevenLabs Dec 31, 2026 Default Voice Retirement Guide</h1>
+      <p class="hero-sub">
+        All <strong>19 legacy ElevenLabs Default voices</strong> expire on <strong>December 31, 2026</strong>. Below is every retiring Voice ID mapped to its <strong>official free-tier Infinity (∞) replacement</strong> (safe for free API keys &amp; OSS defaults) alongside auditioned paid Voice Library upgrades.
+      </p>
+      <div class="hero-actions">
+        <a href="/scanner" class="btn btn-amber">Paste &amp; Scan Code / n8n JSON</a>
+        <a href="/dec-31.json" class="btn btn-secondary">Download JSON Table</a>
+        <a href="/dec-31.md" class="btn btn-secondary">Markdown Version (.md)</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:10px;">
+    <div class="container">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Retiring Voice (Cutoff Dec 31)</th>
+              <th>Official Infinity ∞ Swap (Free-Tier Safe)</th>
+              <th>Audio</th>
+              <th>Curated Voice Library Upgrades</th>
+              <th>Guide</th>
+            </tr>
+          </thead>
+          <tbody>
+            {RETIRING_VOICES.map((r) => {
+              const upgrades = getUpgrades(r.recommendedUpgradeSlugs);
+              return (
+                <tr>
+                  <td>
+                    <strong style="color:#fff;">{r.name}</strong>
+                    <div class="mono" style="font-size:0.76rem; color:#fda4af;">{r.voiceId}</div>
+                    <div style="font-size:0.76rem; color:var(--text-dim);">{r.accent} {r.gender}</div>
+                  </td>
+                  <td>
+                    <strong style="color:#6ee7b7;">{r.infinity.name}</strong>
+                    <div style="display:flex; align-items:center; gap:6px; margin-top:4px;">
+                      <span class="mono" style="font-size:0.76rem; color:#cbd5e1;">{r.infinity.voiceId}</span>
+                      <button
+                        type="button"
+                        class="copy-btn"
+                        data-copy={r.infinity.voiceId}
+                        data-copy-label={`Copied ${r.infinity.name} Infinity ID`}
+                      >
+                        Copy
+                      </button>
+                    </div>
+                  </td>
+                  <td>
+                    <a
+                      href={r.infinity.shareUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn btn-secondary btn-sm"
+                    >
+                      Hear on ElevenLabs ↗
+                    </a>
+                  </td>
+                  <td>
+                    <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                      {upgrades.map((u) => (
+                        <a href={`/voices/${u.slug}`} class="badge badge-cyan" style="text-decoration:none;">
+                          {u.shortName} ({u.measuredWpm} WPM)
+                        </a>
+                      ))}
+                    </div>
+                  </td>
+                  <td>
+                    <a href={`/replace/${r.slug}`} class="btn btn-secondary btn-sm">Details &rarr;</a>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Bonus: Pre-2025 Legacy Premade IDs Still Found in GitHub Repos</h2>
+          <p>Our <a href="/scanner">Code Scanner</a> and <span class="mono">npx {SITE.cliPackage}</span> also catch these older premade IDs (Adam, Rachel, Antoni, Josh, etc.).</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Legacy Premade</th>
+              <th>Old Voice ID</th>
+              <th>Suggested Free-Tier Infinity Swap</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            {LEGACY_PREMADE_VOICES.map((leg) => (
+              <tr>
+                <td><strong style="color:#fff;">{leg.name}</strong></td>
+                <td class="mono" style="color:#fda4af; font-size:0.8rem;">{leg.voiceId}</td>
+                <td>
+                  <strong style="color:#6ee7b7;">{leg.suggestedInfinityName}</strong>
+                  <div class="mono" style="font-size:0.76rem; color:var(--text-muted);">{leg.suggestedInfinityId}</div>
+                </td>
+                <td style="font-size:0.84rem; color:var(--text-muted);">{leg.note}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

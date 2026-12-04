@@ -1,0 +1,182 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import VoiceCard from '../../components/VoiceCard.astro';
+import { RETIRING_VOICES, type RetiringVoice } from '../../data/retiring-voices';
+import { VOICE_BY_SLUG, formatCount } from '../../data/voices';
+import { SITE } from '../../data/site';
+
+export function getStaticPaths() {
+  return RETIRING_VOICES.map((voice) => ({
+    params: { slug: voice.slug },
+    props: { retiring: voice },
+  }));
+}
+
+interface Props {
+  retiring: RetiringVoice;
+}
+
+const { retiring } = Astro.props;
+const upgrades = retiring.recommendedUpgradeSlugs
+  .map((s) => VOICE_BY_SLUG.get(s))
+  .filter((v): v is NonNullable<typeof v> => Boolean(v));
+
+const diffSnippet = `- VOICE_ID = "${retiring.voiceId}"  # ${retiring.name} (RETIRES DEC 31, 2026)
++ VOICE_ID = "${retiring.infinity.voiceId}"  # ${retiring.infinity.name} (Official Infinity ∞ Free-Tier Safe)
+${upgrades[0] ? `# Optional Paid Voice Library upgrade: "${upgrades[0].voiceId}" (${upgrades[0].shortName} — ${upgrades[0].measuredWpm} WPM ${upgrades[0].qualityTier})` : ''}`;
+
+const otherRetiring = RETIRING_VOICES.filter((r) => r.slug !== retiring.slug).slice(0, 8);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: `How to replace ElevenLabs ${retiring.name} (${retiring.voiceId}) before December 31, 2026`,
+  description: retiring.migrationNotes,
+  step: [
+    {
+      '@type': 'HowToStep',
+      name: `Find hardcoded ${retiring.name} Voice ID (${retiring.voiceId})`,
+      text: `Search your codebase, .env files, n8n nodes, and Vapi/Retell configs for ${retiring.voiceId}.`,
+    },
+    {
+      '@type': 'HowToStep',
+      name: `Swap code default to official Infinity replacement ${retiring.infinity.name} (${retiring.infinity.voiceId})`,
+      text: `Replace ${retiring.voiceId} with ${retiring.infinity.voiceId} to keep free-tier and paid ElevenLabs API keys working after December 31, 2026.`,
+    },
+    {
+      '@type': 'HowToStep',
+      name: 'Optionally audition paid Voice Library upgrades',
+      text: `Compare ${upgrades.map((u) => `${u.shortName} (${u.voiceId})`).join(', ')} side-by-side at ${SITE.url}/replace/${retiring.slug}.`,
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={`ElevenLabs ${retiring.name} Replacement (${retiring.voiceId}) — Dec 31, 2026 Cutoff`}
+  description={`ElevenLabs ${retiring.name} (${retiring.voiceId}) retires Dec 31, 2026. Official free-tier Infinity swap: ${retiring.infinity.name} (${retiring.infinity.voiceId}) plus auditioned paid Voice Library upgrades.`}
+  canonicalPath={`/replace/${retiring.slug}`}
+  markdownTwin={`/replace/${retiring.slug}.md`}
+  jsonLd={jsonLd}
+>
+  <section class="hero" style="padding-bottom:20px;">
+    <div class="container">
+      <div style="margin-bottom:14px; font-size:0.86rem; color:var(--text-muted);">
+        <a href="/dec-31">&larr; All 19 Retiring Voices</a> · <a href={`/replace/${retiring.slug}.md`}>Markdown twin (.md)</a>
+      </div>
+
+      <div class="eyebrow eyebrow-amber">Retiring Dec 31, 2026 · Old ID: {retiring.voiceId}</div>
+      <h1>Best Replacements for ElevenLabs “{retiring.name}”</h1>
+      <p class="hero-sub">
+        <strong>{retiring.name}</strong> (<span class="mono">{retiring.voiceId}</span> — {retiring.accent} {retiring.gender}, {retiring.originalVibe}) stops working on <strong>December 31, 2026</strong>. Here is the exact official Infinity free-tier swap plus vetted Voice Library upgrades you can audition immediately.
+      </p>
+
+      <div class="grid-2" style="margin-top:24px;">
+        <div class="card" style="border-color:rgba(16, 185, 129, 0.45); background:rgba(16, 185, 129, 0.05);">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <span class="badge badge-hq">Official Free-Tier Safe ∞</span>
+            {retiring.infinity.addsCount && (
+              <span class="badge">{formatCount(retiring.infinity.addsCount)} saves</span>
+            )}
+          </div>
+          <h2 style="font-size:1.3rem;">{retiring.infinity.name}</h2>
+          <p style="margin:0; font-size:0.9rem; color:var(--text-muted);">{retiring.infinity.description}</p>
+
+          {retiring.infinity.previewAudio && (
+            <div class="audio-bar">
+              <button
+                type="button"
+                class="play-btn"
+                data-audio-src={retiring.infinity.previewAudio}
+                aria-label={`Play ${retiring.infinity.name} preview`}
+              >
+                ▶
+              </button>
+              <div class="audio-meta">
+                <div class="audio-progress"><div class="audio-progress-fill"></div></div>
+                <div class="audio-caption">
+                  <span>Official Infinity Preview ({retiring.infinity.accent} {retiring.infinity.gender})</span>
+                  <span data-audio-time>Play</span>
+                </div>
+              </div>
+            </div>
+          )}
+
+          <div class="id-row">
+            <span class="id-code">{retiring.infinity.voiceId}</span>
+            <button
+              type="button"
+              class="copy-btn"
+              data-copy={retiring.infinity.voiceId}
+              data-copy-label={`Copied ${retiring.infinity.name} Infinity Voice ID`}
+            >
+              Copy ∞ ID
+            </button>
+          </div>
+          <a
+            href={retiring.infinity.shareUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-secondary btn-sm"
+          >
+            Open {retiring.infinity.name} in ElevenLabs ↗
+          </a>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-amber" style="align-self:flex-start;">Drop-In Migration Diff</span>
+          <h2 style="font-size:1.2rem;">Swap Before December 31, 2026</h2>
+          <div class="code-block">
+            <pre>{diffSnippet}</pre>
+          </div>
+          <p style="margin:0; font-size:0.88rem; color:var(--text-muted);">
+            <strong style="color:#fff;">Honest comparison:</strong> {retiring.honestFitNote}
+          </p>
+          <div style="margin-top:auto; display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="copy-btn" data-copy={diffSnippet} data-copy-label="Copied migration diff">Copy Diff</button>
+            <a href="/scanner" class="btn btn-secondary btn-sm">Scan Full File / n8n JSON &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Auditioned Paid Voice Library Upgrades for {retiring.name}</h2>
+          <p>Paid ElevenLabs plans can use Voice Library voices directly via API or Studio for higher distinction, measured WPM, and lower brand fatigue than shared stock voices.</p>
+        </div>
+        <a
+          href={`/compare?voices=${upgrades.map((u) => u.slug).join(',')}`}
+          class="btn btn-primary btn-sm"
+        >
+          Compare All {upgrades.length} Side-by-Side &rarr;
+        </a>
+      </div>
+
+      <div class="grid-3">
+        {upgrades.map((u, idx) => (
+          <VoiceCard voice={u} highlight={idx === 0} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="card">
+        <h2 style="font-size:1.25rem;">Other Retiring Default Voices</h2>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          {otherRetiring.map((r) => (
+            <a href={`/replace/${r.slug}`} class="btn btn-secondary btn-sm">
+              Replace {r.name} &rarr;
+            </a>
+          ))}
+          <a href="/dec-31" class="btn btn-amber btn-sm">Full 19-Voice Table</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

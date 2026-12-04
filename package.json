@@ -1,0 +1,26 @@
+{
+  "name": "aivoicedb",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --port 4321",
+    "build": "astro build",
+    "preview": "wrangler dev",
+    "deploy": "astro build && wrangler deploy",
+    "check": "astro check",
+    "verify": "node scripts/verify-site.mjs",
+    "find-prs": "node scripts/find-pr-targets.mjs",
+    "indexnow": "node scripts/indexnow-submit.mjs",
+    "gen-short": "node scripts/generate-short.mjs"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^12.6.13",
+    "astro": "^5.18.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "typescript": "^5.8.3",
+    "wrangler": "^4.17.0"
+  }
+}

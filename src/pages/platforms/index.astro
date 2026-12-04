@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { PLATFORMS } from '../../data/platforms';
+---
+
+<BaseLayout
+  title="Best ElevenLabs Voices by Platform: Vapi, Retell, n8n, CapCut, HeyGen & LiveKit"
+  description="Platform-specific ElevenLabs Voice IDs, Flash v2.5 vs eleven_v4 configurations, and Dec 31 migration checklists for Vapi, Retell AI, n8n, CapCut, HeyGen, LiveKit, Make.com, GoHighLevel, and Home Assistant."
+  canonicalPath="/platforms"
+>
+  <section class="hero" style="padding-bottom:18px;">
+    <div class="container">
+      <div class="eyebrow">Platform &amp; Stack Playbooks · {PLATFORMS.length} Services</div>
+      <h1>ElevenLabs Voices by Platform &amp; Tool</h1>
+      <p class="hero-sub">
+        Every tool has different audio codecs, latency budgets, and breaking Dec 31 default voice IDs. Pick the service you already run for tested Voice IDs and drop-in config snippets.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:10px;">
+    <div class="container">
+      <div class="grid-3">
+        {PLATFORMS.map((p) => (
+          <a href={`/platforms/${p.slug}`} class="card" style="color:inherit;">
+            <div style="display:flex; justify-content:space-between; gap:8px; align-items:center;">
+              <span class="badge badge-cyan">{p.category}</span>
+              <span class="mono" style="font-size:0.72rem; color:var(--ink-3);">{p.recommendedModel}</span>
+            </div>
+            <h2 style="font-size:1.22rem; color:var(--ink);">{p.platformName}</h2>
+            <p style="margin:0; font-size:0.88rem; color:var(--ink-2);">{p.headline}</p>
+            <span style="margin-top:auto; font-size:0.84rem; color:var(--cyan); font-weight:600;">Open setup &amp; Voice IDs &rarr;</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

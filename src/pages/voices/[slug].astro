@@ -1,0 +1,270 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import VoiceCard from '../../components/VoiceCard.astro';
+import { VOICES, formatCount, type VoiceProfile } from '../../data/voices';
+import { RETIRING_VOICES } from '../../data/retiring-voices';
+import { SITE } from '../../data/site';
+
+export function getStaticPaths() {
+  return VOICES.map((voice) => ({
+    params: { slug: voice.slug },
+    props: { voice },
+  }));
+}
+
+interface Props {
+  voice: VoiceProfile;
+}
+
+const { voice } = Astro.props;
+
+const relatedVoices = VOICES.filter(
+  (v) => v.slug !== voice.slug && v.categories.some((c) => voice.categories.includes(c))
+).slice(0, 3);
+
+const replacesDefaults = RETIRING_VOICES.filter((r) =>
+  r.recommendedUpgradeSlugs.includes(voice.slug)
+);
+
+const pythonSnippet = `from elevenlabs.client import ElevenLabs
+
+client = ElevenLabs()  # reads ELEVENLABS_API_KEY
+audio = client.text_to_speech.convert(
+    voice_id="${voice.voiceId}",  # ${voice.shortName}
+    text="Your script goes here.",
+    model_id="${voice.recommendedSettings.model}",
+    voice_settings={
+        "stability": ${voice.recommendedSettings.stability},
+        "similarity_boost": ${voice.recommendedSettings.similarityBoost},
+        "style": ${voice.recommendedSettings.style},
+        "speed": ${voice.recommendedSettings.speed},
+    },
+)`;
+
+const curlSnippet = `curl -X POST "https://api.elevenlabs.io/v1/text-to-speech/${voice.voiceId}" \\
+  -H "xi-api-key: $ELEVENLABS_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "text": "Your script goes here.",
+    "model_id": "${voice.recommendedSettings.model}",
+    "voice_settings": {
+      "stability": ${voice.recommendedSettings.stability},
+      "similarity_boost": ${voice.recommendedSettings.similarityBoost},
+      "style": ${voice.recommendedSettings.style}
+    }
+  }' --output preview.mp3`;
+
+const vapiSnippet = `{
+  "voice": {
+    "provider": "11labs",
+    "voiceId": "${voice.voiceId}",
+    "model": "${voice.recommendedSettings.model}",
+    "stability": ${voice.recommendedSettings.stability},
+    "similarityBoost": ${voice.recommendedSettings.similarityBoost},
+    "style": ${voice.recommendedSettings.style}
+  }
+}`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'AudioObject',
+  name: `${voice.shortName} — ElevenLabs Voice ID ${voice.voiceId}`,
+  description: voice.editorialSummary,
+  contentUrl: `${SITE.url}${voice.previewAudio}`,
+  encodingFormat: 'audio/mpeg',
+  duration: `PT${Math.round(voice.previewDurationSec)}S`,
+  transcript: voice.previewTranscript,
+};
+---
+
+<BaseLayout
+  title={`${voice.shortName} — ElevenLabs Voice ID (${voice.voiceId}), Preview & WPM`}
+  description={`${voice.headline}. Voice ID: ${voice.voiceId}. Measured ${voice.measuredWpm} WPM, ${voice.qualityTier} tier, playable MP3 preview, and honest casting notes.`}
+  canonicalPath={`/voices/${voice.slug}`}
+  markdownTwin={`/voices/${voice.slug}.md`}
+  jsonLd={jsonLd}
+>
+  <section class="hero" style="padding-bottom:24px;">
+    <div class="container">
+      <div style="margin-bottom:14px; font-size:0.86rem; color:var(--text-muted);">
+        <a href="/voices">&larr; All Voices</a> · <a href={`/voices/${voice.slug}.md`}>Markdown twin (.md)</a>
+      </div>
+
+      <div class="badges" style="margin-bottom:12px;">
+        <span class:list={['badge', voice.qualityTier === 'HQ' ? 'badge-hq' : 'badge-cyan']}>
+          {voice.qualityTier === 'HQ' ? 'Studio High Quality (HQ)' : 'Professional Voice Clone'}
+        </span>
+        <span class="badge">{voice.measuredWpm} WPM (measured)</span>
+        <span class="badge">{voice.accent} · {voice.gender}</span>
+        <span class="badge">{formatCount(voice.addsCount)} library saves</span>
+        <span class="badge">{formatCount(voice.chars1y)} chars/yr</span>
+        <span class="badge">{voice.noticePeriodDays}d notice period</span>
+      </div>
+
+      <h1>{voice.shortName}</h1>
+      <p style="margin:6px 0 0; font-size:0.95rem; color:var(--text-dim);">{voice.fullName}</p>
+      <p class="hero-sub">{voice.editorialSummary}</p>
+
+      <div class="grid-2" style="margin-top:24px; align-items:stretch;">
+        <div class="card card-highlight">
+          <h2 style="font-size:1.05rem;">1. Audition Studio Preview</h2>
+          <div class="audio-bar">
+            <button
+              type="button"
+              class="play-btn"
+              data-audio-src={voice.previewAudio}
+              aria-label={`Play ${voice.shortName} preview`}
+            >
+              ▶
+            </button>
+            <div class="audio-meta">
+              <div class="audio-progress">
+                <div class="audio-progress-fill"></div>
+              </div>
+              <div class="audio-caption">
+                <span>Measured pace: {voice.measuredWpm} WPM</span>
+                <span data-audio-time>{voice.previewDurationSec.toFixed(1)}s</span>
+              </div>
+            </div>
+          </div>
+          <blockquote style="margin:0; padding:10px 12px; background:#090d16; border-left:3px solid var(--cyan); border-radius:6px; font-size:0.86rem; color:var(--text-muted);">
+            “{voice.previewTranscript}”
+          </blockquote>
+          <div style="font-size:0.86rem; color:var(--text-muted);">
+            <strong style="color:#fff;">First-hand vocal notes:</strong> {voice.vocalNotes}
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 style="font-size:1.05rem;">2. Copy Voice ID or Add in ElevenLabs</h2>
+          <div class="id-row">
+            <span class="id-code">{voice.voiceId}</span>
+            <button
+              type="button"
+              class="copy-btn"
+              data-copy={voice.voiceId}
+              data-copy-label={`Copied ${voice.shortName} Voice ID (${voice.voiceId})`}
+            >
+              Copy Voice ID
+            </button>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a
+              href={voice.shareUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+              data-el-voice={voice.slug}
+              style="flex:1;"
+            >
+              Add {voice.shortName} in ElevenLabs ↗
+            </a>
+            <a
+              href={`/compare?voices=${voice.slug},${relatedVoices[0]?.slug ?? 'marcus'}`}
+              class="btn btn-secondary"
+            >
+              A/B Compare
+            </a>
+          </div>
+          <div style="margin-top:auto; padding-top:8px; border-top:1px solid var(--border); font-size:0.82rem; color:var(--text-muted);">
+            Recommended settings: <span class="mono" style="color:#e2e8f0;">{voice.recommendedSettings.model}</span> ·
+            stability <span class="mono">{voice.recommendedSettings.stability}</span> ·
+            similarity <span class="mono">{voice.recommendedSettings.similarityBoost}</span> ·
+            style <span class="mono">{voice.recommendedSettings.style}</span> ·
+            speed <span class="mono">{voice.recommendedSettings.speed}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 style="font-size:1.45rem; margin-bottom:14px;">Honest Casting Fit</h2>
+      <div class="two-col-notes">
+        <div class="note-box good">
+          <h3 style="color:#6ee7b7;">Best For</h3>
+          <ul>
+            {voice.bestFor.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+        <div class="note-box skip">
+          <h3 style="color:#fda4af;">Skip For</h3>
+          <ul>
+            {voice.skipFor.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {replacesDefaults.length > 0 && (
+    <section class="section" style="padding-top:8px;">
+      <div class="container">
+        <div class="card">
+          <h2 style="font-size:1.25rem;">Dec 31, 2026 Default Voice Upgrade Matches</h2>
+          <p style="margin:0; font-size:0.9rem; color:var(--text-muted);">
+            {voice.shortName} is listed as a vetted paid Voice Library upgrade for these retiring ElevenLabs Default voices:
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            {replacesDefaults.map((r) => (
+              <a href={`/replace/${r.slug}`} class="btn btn-secondary btn-sm">
+                Replace {r.name} ({r.voiceId.slice(0, 6)}…) &rarr;
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Drop-In Code Snippets</h2>
+          <p>Pre-configured with {voice.shortName}’s exact Voice ID and recommended synthesis settings.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong>Python SDK</strong>
+            <button type="button" class="copy-btn" data-copy={pythonSnippet} data-copy-label="Copied Python snippet">Copy</button>
+          </div>
+          <div class="code-block"><pre>{pythonSnippet}</pre></div>
+        </div>
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong>cURL / REST API</strong>
+            <button type="button" class="copy-btn" data-copy={curlSnippet} data-copy-label="Copied cURL snippet">Copy</button>
+          </div>
+          <div class="code-block"><pre>{curlSnippet}</pre></div>
+        </div>
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong>Vapi / Agent JSON</strong>
+            <button type="button" class="copy-btn" data-copy={vapiSnippet} data-copy-label="Copied Vapi JSON">Copy</button>
+          </div>
+          <div class="code-block"><pre>{vapiSnippet}</pre></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {relatedVoices.length > 0 && (
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Compare Similar Voices</h2>
+            <p>Audition alternative voices in overlapping categories before locking your project cast.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          {relatedVoices.map((rv) => <VoiceCard voice={rv} compact />)}
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>

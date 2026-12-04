@@ -1,0 +1,183 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+
+export const prerender = false;
+
+const claudeCmd = `claude mcp add --transport http aivoicedb ${SITE.mcpEndpoint}`;
+const cursorJson = `{
+  "mcpServers": {
+    "aivoicedb": {
+      "url": "${SITE.mcpEndpoint}"
+    }
+  }
+}`;
+const codexToml = `[mcp_servers.aivoicedb]
+url = "${SITE.mcpEndpoint}"`;
+---
+
+<BaseLayout
+  title="Free Zero-Key ElevenLabs Casting MCP Server (/mcp)"
+  description="Connect Claude Code, Cursor, Codex, or Windsurf to AIVoiceDB's free read-only Streamable HTTP MCP server to cast ElevenLabs voices and scan codebases for Dec 31 retiring Voice IDs."
+  canonicalPath="/mcp"
+>
+  <section class="hero" style="padding-bottom:20px;">
+    <div class="container">
+      <div class="eyebrow">Streamable HTTP MCP · Zero API Key · Read-Only</div>
+      <h1>Connect {SITE.name} to Your Coding Agent</h1>
+      <p class="hero-sub">
+        Give Claude Code, Cursor, Codex, Windsurf, or T3 Code instant access to auditioned ElevenLabs Voice IDs, WPM specs, and automated Dec 31, 2026 deprecation detection — hosted free on Cloudflare Workers with zero signup or API keys.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:10px;">
+    <div class="container">
+      <div class="grid-3">
+        <div class="card card-highlight">
+          <span class="badge badge-hq" style="align-self:flex-start;">Claude Code</span>
+          <h2 style="font-size:1.15rem;">One-Line CLI Install</h2>
+          <div class="code-block"><pre>{claudeCmd}</pre></div>
+          <button type="button" class="btn btn-primary btn-sm" data-copy={claudeCmd} data-copy-label="Copied Claude Code MCP command">
+            Copy Command
+          </button>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-cyan" style="align-self:flex-start;">Cursor / Windsurf / VS Code</span>
+          <h2 style="font-size:1.15rem;">mcp.json Config</h2>
+          <div class="code-block"><pre>{cursorJson}</pre></div>
+          <button type="button" class="btn btn-secondary btn-sm" data-copy={cursorJson} data-copy-label="Copied mcp.json config">
+            Copy JSON
+          </button>
+        </div>
+
+        <div class="card">
+          <span class="badge" style="align-self:flex-start;">Codex CLI</span>
+          <h2 style="font-size:1.15rem;">~/.codex/config.toml</h2>
+          <div class="code-block"><pre>{codexToml}</pre></div>
+          <button type="button" class="btn btn-secondary btn-sm" data-copy={codexToml} data-copy-label="Copied Codex TOML">
+            Copy TOML
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Available Read-Only MCP Tools (6)</h2>
+          <p>Endpoint: <span class="mono" style="color:var(--cyan);">{SITE.mcpEndpoint}</span> (JSON-RPC 2.0 over Streamable HTTP)</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tool Name</th>
+              <th>Arguments</th>
+              <th>What It Returns</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono" style="color:var(--cyan);">match_voices</td>
+              <td class="mono" style="font-size:0.8rem;">use_case, tone?, gender?, accent?, quality?, limit?</td>
+              <td>Ranked auditioned ElevenLabs voices with exact 20-char Voice IDs, measured WPM, preview URLs, share links, and honest best-for/skip-for notes.</td>
+            </tr>
+            <tr>
+              <td class="mono" style="color:var(--cyan);">browse_voices</td>
+              <td class="mono" style="font-size:0.8rem;">category?, quality?, sort_by?</td>
+              <td>Full or filtered list of all 17 catalog voices sorted by recommendation rank, WPM, or library saves.</td>
+            </tr>
+            <tr>
+              <td class="mono" style="color:var(--cyan);">get_voice</td>
+              <td class="mono" style="font-size:0.8rem;">slug_or_id</td>
+              <td>Complete spec sheet for one voice, including recommended ElevenLabs model, stability/similarity/style settings, and ready-to-paste SDK code.</td>
+            </tr>
+            <tr>
+              <td class="mono" style="color:var(--amber);">check_deprecated_voice_ids</td>
+              <td class="mono" style="font-size:0.8rem;">text</td>
+              <td>Scans pasted code, .env, or n8n JSON for all 19 retiring Dec 31 Default Voice IDs + 9 legacy premade IDs and returns exact official Infinity replacements + patched output.</td>
+            </tr>
+            <tr>
+              <td class="mono" style="color:var(--amber);">get_dec31_replacement</td>
+              <td class="mono" style="font-size:0.8rem;">name_or_id</td>
+              <td>Looks up any retiring Default voice (e.g. "Brian" or "nPczCjzI2devNBz1zQrb") and returns its official free-tier Infinity replacement + vetted paid Voice Library upgrades.</td>
+            </tr>
+            <tr>
+              <td class="mono" style="color:var(--emerald);">estimate_script_duration</td>
+              <td class="mono" style="font-size:0.8rem;">text?, word_count?, target_seconds?, limit?</td>
+              <td>Calculates exact spoken runtime and ElevenLabs character count across all 17 voices using real measured WPM, ranking best voice fits for your target duration.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div>
+            <h2 style="font-size:1.25rem;">Live MCP Endpoint Tester</h2>
+            <p style="margin:4px 0 0; font-size:0.86rem; color:var(--text-muted);">
+              Send a live JSON-RPC 2.0 request to <span class="mono">/mcp</span> right now.
+            </p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary btn-sm" data-mcp-test="list">Test tools/list</button>
+            <button type="button" class="btn btn-primary btn-sm" data-mcp-test="match">Test match_voices("YouTube Shorts")</button>
+            <button type="button" class="btn btn-amber btn-sm" data-mcp-test="dec31">Test get_dec31_replacement("Brian")</button>
+          </div>
+        </div>
+        <div class="code-block" style="max-height:360px;">
+          <pre id="mcp-test-output">Click a button above to invoke the live Streamable HTTP MCP server...</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const out = document.getElementById('mcp-test-output');
+      const payloads = {
+        list: { jsonrpc: '2.0', id: 1, method: 'tools/list', params: {} },
+        match: {
+          jsonrpc: '2.0',
+          id: 2,
+          method: 'tools/call',
+          params: { name: 'match_voices', arguments: { use_case: 'YouTube Shorts hook narrator', limit: 3 } },
+        },
+        dec31: {
+          jsonrpc: '2.0',
+          id: 3,
+          method: 'tools/call',
+          params: { name: 'get_dec31_replacement', arguments: { name_or_id: 'Brian' } },
+        },
+      };
+
+      document.querySelectorAll('[data-mcp-test]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const key = btn.getAttribute('data-mcp-test');
+          out.textContent = 'Calling POST /mcp ...';
+          try {
+            const res = await fetch('/mcp', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream' },
+              body: JSON.stringify(payloads[key]),
+            });
+            const data = await res.json();
+            out.textContent = JSON.stringify(data, null, 2);
+          } catch (err) {
+            out.textContent = `Error: ${err}`;
+          }
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

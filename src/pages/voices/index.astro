@@ -1,0 +1,141 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import VoiceCard from '../../components/VoiceCard.astro';
+import { VOICES } from '../../data/voices';
+import { SITE } from '../../data/site';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: `${SITE.name} ElevenLabs Voice Catalog`,
+  numberOfItems: VOICES.length,
+  itemListElement: VOICES.map((v, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: v.fullName,
+    url: `${SITE.url}/voices/${v.slug}`,
+  })),
+};
+---
+
+<BaseLayout
+  title="All ElevenLabs Voices — Playable Previews, Voice IDs & WPM"
+  description="Browse all 17 auditioned ElevenLabs Voice Library voices with instant MP3 playback, measured WPM, library saves, honest casting notes, and 1-click Voice ID copy."
+  canonicalPath="/voices"
+  jsonLd={jsonLd}
+>
+  <section class="hero" style="padding-bottom:18px;">
+    <div class="container">
+      <div class="eyebrow">Complete Directory · {VOICES.length} Voices</div>
+      <h1>Auditioned ElevenLabs Voice Catalog</h1>
+      <p class="hero-sub">
+        Filter by production niche, studio quality tier, or speaking pace (WPM). Every listing includes a real studio preview, exact 20-character Voice ID, and honest skip-for guidance.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:12px;">
+    <div class="container">
+      <div class="filter-bar">
+        <input
+          id="catalog-search"
+          type="search"
+          class="search-input"
+          placeholder="Search name, Voice ID, accent, style, or use case..."
+          aria-label="Search voice catalog"
+        />
+        <select id="catalog-sort" class="search-input" style="flex:0 0 auto; min-width:185px;" aria-label="Sort voices">
+          <option value="rank">Sort: Recommended</option>
+          <option value="adds">Sort: Most Library Saves</option>
+          <option value="wpm-desc">Sort: Fastest WPM</option>
+          <option value="wpm-asc">Sort: Calmest / Slowest WPM</option>
+        </select>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; width:100%;">
+          <button type="button" class="chip active" data-filter-cat="all">All ({VOICES.length})</button>
+          <button type="button" class="chip" data-filter-cat="shorts">Shorts &amp; Reels</button>
+          <button type="button" class="chip" data-filter-cat="agents">Voice Agents</button>
+          <button type="button" class="chip" data-filter-cat="explainers">Explainers</button>
+          <button type="button" class="chip" data-filter-cat="dark">Dark / Thriller</button>
+          <button type="button" class="chip" data-filter-cat="audiobooks">Audiobooks</button>
+          <button type="button" class="chip" data-filter-cat="characters">Characters / Gaming</button>
+          <button type="button" class="chip" data-filter-cat="southern">Southern</button>
+          <button type="button" class="chip" data-filter-cat="asmr">ASMR / Sleep</button>
+          <button type="button" class="chip" data-filter-hq="toggle">HQ Only</button>
+        </div>
+      </div>
+
+      <div id="catalog-count" style="font-family:var(--font-mono); font-size:0.82rem; color:var(--text-muted); margin-bottom:14px;">
+        Showing {VOICES.length} of {VOICES.length} voices
+      </div>
+
+      <div class="grid-3" id="catalog-grid">
+        {VOICES.map((voice, idx) => (
+          <VoiceCard voice={voice} highlight={idx < 4} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const search = document.getElementById('catalog-search');
+      const sortEl = document.getElementById('catalog-sort');
+      const grid = document.getElementById('catalog-grid');
+      const countEl = document.getElementById('catalog-count');
+      const catChips = Array.from(document.querySelectorAll('[data-filter-cat]'));
+      const hqBtn = document.querySelector('[data-filter-hq]');
+      const cards = Array.from(document.querySelectorAll('#catalog-grid [data-voice-card]'));
+
+      let activeCat = 'all';
+      let hqOnly = false;
+
+      const urlQ = new URLSearchParams(location.search).get('q');
+      if (urlQ && search) search.value = urlQ;
+
+      function apply() {
+        const q = (search?.value || '').trim().toLowerCase();
+        const mode = sortEl?.value || 'rank';
+
+        const sorted = [...cards].sort((a, b) => {
+          if (mode === 'adds') return Number(b.dataset.adds) - Number(a.dataset.adds);
+          if (mode === 'wpm-desc') return Number(b.dataset.wpm) - Number(a.dataset.wpm);
+          if (mode === 'wpm-asc') return Number(a.dataset.wpm) - Number(b.dataset.wpm);
+          return Number(b.dataset.rank) - Number(a.dataset.rank);
+        });
+
+        let visible = 0;
+        sorted.forEach((c) => {
+          grid?.appendChild(c);
+          const cats = (c.dataset.categories || '').split(',');
+          const hay = c.dataset.search || '';
+          const okCat = activeCat === 'all' || cats.includes(activeCat);
+          const okHq = !hqOnly || c.dataset.quality === 'HQ';
+          const okQ = !q || hay.includes(q);
+          const show = okCat && okHq && okQ;
+          c.style.display = show ? '' : 'none';
+          if (show) visible++;
+        });
+
+        if (countEl) countEl.textContent = `Showing ${visible} of ${cards.length} voices`;
+      }
+
+      search?.addEventListener('input', apply);
+      sortEl?.addEventListener('change', apply);
+      catChips.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          catChips.forEach((x) => x.classList.remove('active'));
+          btn.classList.add('active');
+          activeCat = btn.getAttribute('data-filter-cat') || 'all';
+          apply();
+        });
+      });
+      hqBtn?.addEventListener('click', () => {
+        hqOnly = !hqOnly;
+        hqBtn.classList.toggle('active', hqOnly);
+        apply();
+      });
+
+      apply();
+    })();
+  </script>
+</BaseLayout>

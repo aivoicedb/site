@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SOUND_COLLECTIONS } from '../../data/sounds';
+---
+
+<BaseLayout
+  title="ElevenLabs Voices by Sound, Tone & Speaking Pace (2026)"
+  description="Browse auditioned ElevenLabs voices grouped by acoustic profile: fast 200+ WPM Shorts hooks, deep baritones, natural conversationalists, Southern accents, comedy characters, raspy dark, and whisper ASMR."
+  canonicalPath="/sounds"
+>
+  <section class="hero" style="padding-bottom:18px;">
+    <div class="container">
+      <div class="eyebrow">Browse by Acoustic Profile · {SOUND_COLLECTIONS.length} Collections</div>
+      <h1>ElevenLabs Voices by Sound &amp; Vibe</h1>
+      <p class="hero-sub">
+        Pick a vocal texture or pace band below to hear curated ElevenLabs Voice Library matches side by side with exact 20-char Voice IDs and measured WPM.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:10px;">
+    <div class="container">
+      <div class="grid-2">
+        {SOUND_COLLECTIONS.map((s) => (
+          <a href={`/sounds/${s.slug}`} class="card" style="color:inherit;">
+            <div style="display:flex; justify-content:space-between; gap:8px; align-items:center;">
+              <span class="badge badge-hq">{s.voiceSlugs.length} Auditioned Voices</span>
+              <span class="badge badge-cyan">{s.typicalWpmRange}</span>
+            </div>
+            <h2 style="font-size:1.25rem; color:var(--ink);">{s.title}</h2>
+            <p style="margin:0; font-size:0.9rem; color:var(--ink-2);">{s.headline}</p>
+            <span style="margin-top:auto; font-size:0.84rem; color:var(--cyan); font-weight:600;">Audition collection &rarr;</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

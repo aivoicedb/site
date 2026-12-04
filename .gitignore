@@ -1,0 +1,15 @@
+# Local-only private & ops files (NEVER push private metrics, referral kit, or internal playbooks/scripts to public GitHub)
+.local/
+referral-kit/
+docs/
+scripts/verify-site.mjs
+scripts/find-pr-targets.mjs
+scripts/generate-short.mjs
+.env
+.env.*
+node_modules/
+dist/
+.astro/
+.wrangler/
+.DS_Store
+Thumbs.db

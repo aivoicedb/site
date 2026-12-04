@@ -1,0 +1,411 @@
+---
+import '../styles/global.css';
+import { SITE } from '../data/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  canonicalPath?: string;
+  markdownTwin?: string;
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+}
+
+const {
+  title,
+  description = SITE.description,
+  canonicalPath = Astro.url.pathname,
+  markdownTwin,
+  jsonLd,
+} = Astro.props;
+
+const fullTitle = title.includes(SITE.name) ? title : `${title} | ${SITE.name}`;
+const canonicalUrl = new URL(canonicalPath, SITE.url).toString();
+const path = Astro.url.pathname;
+const navItems = [
+  { href: '/voices', label: 'Voices' },
+  { href: '/dec-31', label: 'Dec 31 Cutoff', pill: true },
+  { href: '/scanner', label: 'ID Scanner' },
+  { href: '/compare', label: 'Audition Lab' },
+  { href: '/tools/wpm-calculator', label: 'WPM Calc' },
+  { href: '/guides', label: 'Guides' },
+  { href: '/platforms', label: 'Platforms' },
+  { href: '/mcp', label: 'MCP' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {markdownTwin && <link rel="alternate" type="text/markdown" href={markdownTwin} />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <script is:inline>
+      (() => {
+        try {
+          if (localStorage.getItem('aivoicedb-theme') === 'light') {
+            document.documentElement.classList.add('light');
+          }
+        } catch {}
+      })();
+    </script>
+
+    {jsonLd && (
+      <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    )}
+  </head>
+  <body>
+    <div class="cutoff-ribbon">
+      <span class="countdown-pill" id="dec31-countdown">DEC 31 CUTOFF</span>
+      <span>
+        <strong>19 ElevenLabs Default voices retire Dec 31, 2026</strong> (Brian, Liam, Sarah, George, Roger &amp; more).
+      </span>
+      <a href="/dec-31">All 19 swaps &rarr;</a>
+      <a href="/scanner">Scan your code / n8n JSON &rarr;</a>
+    </div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="brand">
+          <img src="/favicon.svg" alt="" width="28" height="28" />
+          <span>{SITE.name}</span>
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="brand-badge">ELEVENLABS INDEX</span>
+        </a>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <nav class="nav-links" aria-label="Primary">
+            {navItems.map((item) => (
+              <a
+                href={item.href}
+                class:list={[
+                  item.pill ? 'nav-pill-amber' : '',
+                  path === item.href || (item.href !== '/' && path.startsWith(item.href)) ? 'active' : '',
+                ]}
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+          <button
+            type="button"
+            class="theme-btn"
+            id="theme-toggle-btn"
+            title="Toggle dark / light theme"
+            aria-label="Toggle dark or light theme"
+          >
+            ◐
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="frame-shell">
+      <main>
+        <slot />
+      </main>
+    </div>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <h4>{SITE.name}</h4>
+            <p style="margin: 0;">
+              Independent ElevenLabs Voice Library casting index, audition lab, WPM research benchmark, and Dec 31, 2026 Default Voice migration hub for creators, voice-agent builders, and coding agents.
+            </p>
+          </div>
+          <div>
+            <h4>Audition &amp; Tools</h4>
+            <ul>
+              <li><a href="/voices">All 17 Auditioned Voices</a></li>
+              <li><a href="/compare">Side-by-Side Audition Lab</a></li>
+              <li><a href="/dec-31">Dec 31 Cutoff Table (19)</a></li>
+              <li><a href="/scanner">Code &amp; n8n Voice ID Scanner</a></li>
+              <li><a href="/tools/wpm-calculator">Script WPM &amp; Length Calculator</a></li>
+              <li><a href="/research/wpm-benchmark">WPM Benchmark Research</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>By Platform &amp; Sound</h4>
+            <ul>
+              <li><a href="/platforms/vapi">Vapi AI Phone Agents</a></li>
+              <li><a href="/platforms/retell-ai">Retell AI Receptionists</a></li>
+              <li><a href="/platforms/n8n">n8n Automated Pipelines</a></li>
+              <li><a href="/platforms/capcut-and-opusclip">CapCut &amp; OpusClip Shorts</a></li>
+              <li><a href="/sounds/fast-hook-voices">Fast Hook Voices (200+ WPM)</a></li>
+              <li><a href="/sounds/deep-voices">Deep &amp; Cinematic Voices</a></li>
+              <li><a href="/sounds/southern-accent-voices">Southern Accent Voices</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>AI &amp; Dev Endpoints</h4>
+            <ul>
+              <li><a href="/mcp">Zero-Key MCP Server (/mcp)</a></li>
+              <li><a href="/templates">Vapi / Retell / n8n Templates</a></li>
+              <li><a href="/voices.json">/voices.json</a></li>
+              <li><a href="/dec-31.json">/dec-31.json</a></li>
+              <li><a href="/llms.txt">/llms.txt</a> · <a href="/llms-full.txt">/llms-full.txt</a></li>
+              <li><a href="/ai.txt">/ai.txt</a> · <a href="/sitemap.xml">/sitemap.xml</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>
+            Independent voice casting directory — not affiliated with ElevenLabs Inc.; ElevenLabs is a trademark of its respective owner. Featured listings may include creator-reward or partner links that earn compensation from qualifying usage. Verified {SITE.lastVerified}.
+          </span>
+          <span>Open to GPTBot, OAI-SearchBot, ClaudeBot, Claude-SearchBot &amp; PerplexityBot.</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Floating Studio Playback Dock -->
+    <div id="studio-dock" class="paused" role="region" aria-label="Now playing voice preview">
+      <button type="button" class="play-btn" id="dock-toggle" aria-label="Pause or resume">■</button>
+      <div class="dock-eq" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <div style="flex:1; min-width:140px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+          <strong id="dock-title" style="font-size:0.88rem; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Studio Preview</strong>
+          <span id="dock-time" class="mono" style="font-size:0.72rem; color:var(--ink-3);">0.0s</span>
+        </div>
+        <div class="audio-progress" id="dock-rail" style="margin-top:6px;">
+          <div class="audio-progress-fill" id="dock-fill"></div>
+        </div>
+      </div>
+      <button type="button" class="copy-btn" id="dock-copy-id" style="display:none;">Copy ID</button>
+      <a id="dock-el-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="display:none;">ElevenLabs ↗</a>
+      <button type="button" class="theme-btn" id="dock-close" style="width:28px;height:28px;font-size:0.78rem;" aria-label="Close player">✕</button>
+    </div>
+
+    <div id="copy-toast" role="status" aria-live="polite">Copied!</div>
+
+    <script is:inline>
+      (() => {
+        // Live Dec 31, 2026 countdown
+        const cd = document.getElementById('dec31-countdown');
+        function tickCountdown() {
+          if (!cd) return;
+          const target = new Date('2026-12-31T23:59:59Z').getTime();
+          const diff = target - Date.now();
+          if (diff <= 0) {
+            cd.textContent = 'CUTOFF ACTIVE';
+            return;
+          }
+          const d = Math.floor(diff / 86400000);
+          const h = Math.floor((diff % 86400000) / 3600000);
+          const m = Math.floor((diff % 3600000) / 60000);
+          cd.textContent = `${d}d ${h}h ${m}m LEFT`;
+        }
+        tickCountdown();
+        setInterval(tickCountdown, 30000);
+
+        // Theme toggle
+        document.getElementById('theme-toggle-btn')?.addEventListener('click', () => {
+          const isLight = document.documentElement.classList.toggle('light');
+          try {
+            localStorage.setItem('aivoicedb-theme', isLight ? 'light' : 'dark');
+          } catch {}
+        });
+
+        // Telemetry + toast
+        function trackEvent(event, meta) {
+          try {
+            const body = JSON.stringify({ event, meta, path: location.pathname });
+            if (navigator.sendBeacon) {
+              navigator.sendBeacon('/api/event', new Blob([body], { type: 'application/json' }));
+            }
+          } catch {}
+        }
+        window.__aivoicedbTrack = trackEvent;
+
+        function showToast(msg) {
+          const el = document.getElementById('copy-toast');
+          if (!el) return;
+          el.textContent = msg;
+          el.classList.add('show');
+          clearTimeout(window.__toastTimer);
+          window.__toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+        }
+        window.__aivoicedbToast = showToast;
+
+        // Global studio player + floating dock
+        const dock = document.getElementById('studio-dock');
+        const dockToggle = document.getElementById('dock-toggle');
+        const dockTitle = document.getElementById('dock-title');
+        const dockTime = document.getElementById('dock-time');
+        const dockFill = document.getElementById('dock-fill');
+        const dockRail = document.getElementById('dock-rail');
+        const dockCopyId = document.getElementById('dock-copy-id');
+        const dockElLink = document.getElementById('dock-el-link');
+        const dockClose = document.getElementById('dock-close');
+
+        let activeAudio = null;
+        let activeBtn = null;
+        let activeBar = null;
+        let activeFill = null;
+
+        function resetActive(hideDock = false) {
+          if (activeAudio) {
+            activeAudio.pause();
+            activeAudio.currentTime = 0;
+          }
+          if (activeBtn) {
+            activeBtn.setAttribute('data-playing', 'false');
+            activeBtn.textContent = '▶';
+          }
+          if (activeBar) activeBar.classList.remove('is-playing');
+          if (activeFill) activeFill.style.width = '0%';
+          if (dockFill) dockFill.style.width = '0%';
+          dock?.classList.add('paused');
+          if (dockToggle) dockToggle.textContent = '▶';
+          if (hideDock) dock?.classList.remove('visible');
+          activeAudio = null;
+          activeBtn = null;
+          activeBar = null;
+          activeFill = null;
+        }
+
+        dockClose?.addEventListener('click', () => resetActive(true));
+        dockToggle?.addEventListener('click', () => {
+          if (!activeAudio) return;
+          if (activeAudio.paused) {
+            activeAudio.play();
+            dock?.classList.remove('paused');
+            if (dockToggle) dockToggle.textContent = '■';
+            if (activeBtn) {
+              activeBtn.setAttribute('data-playing', 'true');
+              activeBtn.textContent = '■';
+            }
+            activeBar?.classList.add('is-playing');
+          } else {
+            activeAudio.pause();
+            dock?.classList.add('paused');
+            if (dockToggle) dockToggle.textContent = '▶';
+            if (activeBtn) {
+              activeBtn.setAttribute('data-playing', 'false');
+              activeBtn.textContent = '▶';
+            }
+            activeBar?.classList.remove('is-playing');
+          }
+        });
+
+        dockRail?.addEventListener('click', (ev) => {
+          if (!activeAudio || !activeAudio.duration) return;
+          const rect = dockRail.getBoundingClientRect();
+          const ratio = Math.min(Math.max((ev.clientX - rect.left) / rect.width, 0), 1);
+          activeAudio.currentTime = ratio * activeAudio.duration;
+        });
+
+        document.addEventListener('click', (e) => {
+          const playBtn = e.target.closest('[data-audio-src]');
+          if (playBtn) {
+            const src = playBtn.getAttribute('data-audio-src');
+            const label = playBtn.getAttribute('data-audio-label') || 'Studio Preview';
+            const vid = playBtn.getAttribute('data-audio-vid') || '';
+            const share = playBtn.getAttribute('data-audio-share') || '';
+            const bar = playBtn.closest('.audio-bar');
+            const fill = bar ? bar.querySelector('.audio-progress-fill') : null;
+            const timeEl = bar ? bar.querySelector('[data-audio-time]') : null;
+
+            if (activeBtn === playBtn && activeAudio && !activeAudio.paused) {
+              resetActive(false);
+              return;
+            }
+            resetActive(false);
+
+            const audio = new Audio(src);
+            activeAudio = audio;
+            activeBtn = playBtn;
+            activeBar = bar;
+            activeFill = fill;
+            playBtn.setAttribute('data-playing', 'true');
+            playBtn.textContent = '■';
+            bar?.classList.add('is-playing');
+
+            if (dock) {
+              dock.classList.add('visible');
+              dock.classList.remove('paused');
+              if (dockToggle) dockToggle.textContent = '■';
+              if (dockTitle) dockTitle.textContent = label;
+              if (dockCopyId) {
+                if (vid) {
+                  dockCopyId.style.display = '';
+                  dockCopyId.setAttribute('data-copy', vid);
+                  dockCopyId.setAttribute('data-copy-label', `Copied ${label} ID (${vid})`);
+                } else {
+                  dockCopyId.style.display = 'none';
+                }
+              }
+              if (dockElLink) {
+                if (share) {
+                  dockElLink.style.display = '';
+                  dockElLink.setAttribute('href', share);
+                } else {
+                  dockElLink.style.display = 'none';
+                }
+              }
+            }
+
+            trackEvent('play_preview', { src, label });
+
+            audio.addEventListener('timeupdate', () => {
+              const pct = audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
+              if (fill) fill.style.width = `${pct}%`;
+              if (dockFill) dockFill.style.width = `${pct}%`;
+              const ts = audio.duration ? `${audio.currentTime.toFixed(1)}s / ${audio.duration.toFixed(1)}s` : `${audio.currentTime.toFixed(1)}s`;
+              if (timeEl) timeEl.textContent = ts;
+              if (dockTime) dockTime.textContent = ts;
+            });
+            audio.addEventListener('ended', () => resetActive(false));
+            audio.play().catch(() => resetActive(false));
+            return;
+          }
+
+          const copyBtn = e.target.closest('[data-copy]');
+          if (copyBtn) {
+            const val = copyBtn.getAttribute('data-copy') || '';
+            const label = copyBtn.getAttribute('data-copy-label') || 'Copied!';
+            navigator.clipboard.writeText(val).then(() => {
+              const orig = copyBtn.textContent;
+              copyBtn.textContent = 'Copied ✓';
+              copyBtn.classList.add('copied');
+              showToast(label);
+              trackEvent('copy_id', { value: val.slice(0, 32) });
+              setTimeout(() => {
+                copyBtn.textContent = orig;
+                copyBtn.classList.remove('copied');
+              }, 1400);
+            });
+            return;
+          }
+
+          const elLink = e.target.closest('a[data-el-voice]');
+          if (elLink) {
+            trackEvent('open_elevenlabs', { slug: elLink.getAttribute('data-el-voice') });
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

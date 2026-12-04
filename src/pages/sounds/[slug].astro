@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import VoiceCard from '../../components/VoiceCard.astro';
+import { SOUND_COLLECTIONS, type SoundCollection } from '../../data/sounds';
+import { VOICE_BY_SLUG, type VoiceProfile } from '../../data/voices';
+import { SITE } from '../../data/site';
+
+export function getStaticPaths() {
+  return SOUND_COLLECTIONS.map((sound) => ({
+    params: { slug: sound.slug },
+    props: { sound },
+  }));
+}
+
+interface Props {
+  sound: SoundCollection;
+}
+
+const { sound } = Astro.props;
+const voices = sound.voiceSlugs
+  .map((s) => VOICE_BY_SLUG.get(s))
+  .filter((v): v is VoiceProfile => Boolean(v));
+const compareSlugs = voices.slice(0, 4).map((v) => v.slug).join(',');
+const otherSounds = SOUND_COLLECTIONS.filter((x) => x.slug !== sound.slug);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: sound.title,
+  description: sound.description,
+  numberOfItems: voices.length,
+  itemListElement: voices.map((v, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: `${v.shortName} (${v.voiceId})`,
+    url: `${SITE.url}/voices/${v.slug}`,
+  })),
+};
+---
+
+<BaseLayout
+  title={sound.title}
+  description={sound.description}
+  canonicalPath={`/sounds/${sound.slug}`}
+  markdownTwin={`/sounds/${sound.slug}.md`}
+  jsonLd={jsonLd}
+>
+  <section class="hero" style="padding-bottom:20px;">
+    <div class="container">
+      <div style="margin-bottom:12px; font-size:0.85rem; color:var(--ink-2);">
+        <a href="/sounds">&larr; All Sound Profiles</a> · <a href={`/sounds/${sound.slug}.md`}>Markdown (.md)</a>
+      </div>
+      <div class="badges" style="margin-bottom:12px;">
+        <span class="badge badge-cyan">{sound.typicalWpmRange}</span>
+        <span class="badge badge-hq">{voices.length} Auditioned Picks</span>
+      </div>
+      <h1>{sound.title}</h1>
+      <p class="hero-sub">{sound.headline}</p>
+      <div class="hero-actions">
+        <a href={`/compare?voices=${compareSlugs}`} class="btn btn-primary">Compare All Side-by-Side &rarr;</a>
+        <a href="/tools/wpm-calculator" class="btn btn-secondary">Calculate Script Runtime</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:10px;">
+    <div class="container">
+      <div class="grid-3">
+        {voices.map((v, i) => <VoiceCard voice={v} highlight={i === 0} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="two-col-notes">
+        <div class="note-box good">
+          <h3 style="color:#34d399;">When to Cast This Sound Profile</h3>
+          <ul>
+            {sound.whenToPick.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+        <div class="note-box">
+          <h3>Common Search &amp; AI Prompts Matched</h3>
+          <ul>
+            {sound.promptExamples.map((p) => <li>“{p}”</li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:8px;">
+    <div class="container">
+      <div class="card">
+        <h2 style="font-size:1.2rem;">Explore Other Sound Profiles</h2>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          {otherSounds.map((os) => (
+            <a href={`/sounds/${os.slug}`} class="chip" style="text-decoration:none;">{os.shortTitle}</a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,29 @@
+{
+  "name": "aivoicedb-audit",
+  "version": "1.0.0",
+  "description": "Scan repositories for ElevenLabs Default Voice IDs retiring December 31, 2026 and optionally replace them with official free-tier Infinity IDs.",
+  "type": "module",
+  "bin": {
+    "aivoicedb-audit": "./bin/aivoicedb-audit.mjs"
+  },
+  "keywords": [
+    "elevenlabs",
+    "tts",
+    "voice-id",
+    "migration",
+    "dec-31-2026",
+    "vapi",
+    "retell",
+    "n8n",
+    "mcp"
+  ],
+  "license": "MIT",
+  "homepage": "https://aivoicedb.com/dec-31",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aivoicedb/aivoicedb-audit"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

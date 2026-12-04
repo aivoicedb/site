@@ -1,0 +1,124 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import VoiceCard from '../../components/VoiceCard.astro';
+import { PLATFORMS, type PlatformGuide } from '../../data/platforms';
+import { VOICE_BY_SLUG, type VoiceProfile } from '../../data/voices';
+import { SITE } from '../../data/site';
+
+export function getStaticPaths() {
+  return PLATFORMS.map((platform) => ({
+    params: { slug: platform.slug },
+    props: { platform },
+  }));
+}
+
+interface Props {
+  platform: PlatformGuide;
+}
+
+const { platform } = Astro.props;
+const voices = platform.primaryVoiceSlugs
+  .map((s) => VOICE_BY_SLUG.get(s))
+  .filter((v): v is VoiceProfile => Boolean(v));
+const compareSlugs = voices.slice(0, 4).map((v) => v.slug).join(',');
+const otherPlatforms = PLATFORMS.filter((x) => x.slug !== platform.slug);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: platform.title,
+  description: platform.description,
+  step: platform.setupSteps.map((s, idx) => ({
+    '@type': 'HowToStep',
+    position: idx + 1,
+    text: s,
+  })),
+  url: `${SITE.url}/platforms/${platform.slug}`,
+};
+---
+
+<BaseLayout
+  title={platform.title}
+  description={platform.description}
+  canonicalPath={`/platforms/${platform.slug}`}
+  markdownTwin={`/platforms/${platform.slug}.md`}
+  jsonLd={jsonLd}
+>
+  <section class="hero" style="padding-bottom:20px;">
+    <div class="container">
+      <div style="margin-bottom:12px; font-size:0.85rem; color:var(--ink-2);">
+        <a href="/platforms">&larr; All Platforms</a> · <a href={`/platforms/${platform.slug}.md`}>Markdown (.md)</a>
+      </div>
+      <div class="badges" style="margin-bottom:12px;">
+        <span class="badge badge-cyan">{platform.category}</span>
+        <span class="badge badge-hq">Recommended Model: {platform.recommendedModel}</span>
+      </div>
+      <h1>{platform.title}</h1>
+      <p class="hero-sub">{platform.headline}</p>
+      <div class="hero-actions">
+        <a href={`/compare?voices=${compareSlugs}`} class="btn btn-primary">Compare {platform.platformName} Picks &rarr;</a>
+        <a href="/scanner" class="btn btn-amber">Scan Config for Retiring IDs</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:10px;">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Top Auditioned Voices for {platform.platformName}</h2>
+          <p>Play studio previews inline and copy verified 20-char Voice IDs in one click.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        {voices.map((v, idx) => <VoiceCard voice={v} highlight={idx === 0} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-2">
+        <div class="card">
+          <h2 style="font-size:1.2rem;">Why Voice Selection Matters on {platform.platformName}</h2>
+          <p style="margin:0; font-size:0.9rem; color:var(--ink-2);">{platform.whyItMatters}</p>
+          <h3 style="font-size:1rem; margin-top:6px;">Quick Setup Steps</h3>
+          <ol style="margin:0; padding-left:20px; color:var(--ink-2); font-size:0.9rem;">
+            {platform.setupSteps.map((s) => <li style="margin-bottom:6px;">{s}</li>)}
+          </ol>
+          <div style="padding-top:10px; border-top:1px dashed var(--line-strong); font-size:0.82rem; color:var(--ink-2);">
+            <strong style="color:#fb7185;">Retiring Dec 31 IDs commonly found in {platform.platformName} templates:</strong>
+            <div class="mono" style="margin-top:4px; font-size:0.76rem;">{platform.retiringIdsToWatch.join(' · ')}</div>
+          </div>
+        </div>
+
+        <div class="card card-highlight">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <h2 style="font-size:1.15rem;">{platform.codeLabel}</h2>
+            <button type="button" class="copy-btn" data-copy={platform.codeSnippet} data-copy-label={`Copied ${platform.platformName} snippet`}>Copy</button>
+          </div>
+          <div class="code-block" style="flex:1;">
+            <pre>{platform.codeSnippet}</pre>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a href="/templates" class="btn btn-secondary btn-sm">More Templates</a>
+            <a href="/dec-31" class="btn btn-secondary btn-sm">Full 19-Voice Dec 31 Table</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:6px;">
+    <div class="container">
+      <div class="card">
+        <h2 style="font-size:1.18rem;">Other Platform Playbooks</h2>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          {otherPlatforms.map((op) => (
+            <a href={`/platforms/${op.slug}`} class="chip" style="text-decoration:none;">{op.platformName}</a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

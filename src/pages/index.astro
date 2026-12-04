@@ -1,0 +1,590 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import VoiceCard from '../components/VoiceCard.astro';
+import { SITE } from '../data/site';
+import { VOICES, VOICE_BY_SLUG, formatCount } from '../data/voices';
+import { RETIRING_VOICES } from '../data/retiring-voices';
+import { GUIDES } from '../data/guides';
+import { SOUND_COLLECTIONS } from '../data/sounds';
+import { PLATFORMS } from '../data/platforms';
+
+const totalAdds = VOICES.reduce((sum, v) => sum + v.addsCount, 0);
+const totalChars = VOICES.reduce((sum, v) => sum + v.chars1y, 0);
+const featuredVoices = VOICES.filter((v) => v.featured);
+const topRetiring = RETIRING_VOICES.slice(0, 6);
+const topGuides = GUIDES.slice(0, 9);
+
+const jobMatrix = [
+  {
+    job: 'YouTube Shorts, TikTok & Reels Hooks',
+    voiceSlug: 'tim-hook',
+    replaces: 'Liam, Will, Adam',
+    guideHref: '/guides/youtube-shorts',
+  },
+  {
+    job: 'Daily Tech, Finance & SaaS Explainers',
+    voiceSlug: 'marcus',
+    replaces: 'Eric, Chris, Daniel',
+    guideHref: '/guides/faceless-youtube-explainers',
+  },
+  {
+    job: 'Customer Service, Support & Vapi/Retell Phone Agents',
+    voiceSlug: 'joseph',
+    replaces: 'Eric, Chris, Sarah',
+    guideHref: '/guides/customer-service-ai-voice',
+  },
+  {
+    job: 'True Crime, Mystery & Thriller Audiobooks',
+    voiceSlug: 'jake',
+    replaces: 'Brian, George',
+    guideHref: '/guides/true-crime-and-mystery',
+  },
+  {
+    job: 'Warm Southern Storytelling & History Docs',
+    voiceSlug: 'colby',
+    replaces: 'Bill, Roger',
+    guideHref: '/guides/southern-regional-narration',
+  },
+  {
+    job: 'Comedy Animation, Cartoons & Gaming NPCs',
+    voiceSlug: 'nathan',
+    replaces: 'Harry, Callum',
+    guideHref: '/guides/gaming-animation-characters',
+  },
+];
+
+const homeFaqs = [
+  {
+    q: 'Why can’t Google or AI assistants preview ElevenLabs Voice Library links directly?',
+    a: 'ElevenLabs Voice Library share links sit behind an account sign-in wall. AIVoiceDB publishes verified 20-character Voice IDs, playable studio MP3 previews, measured WPM speeds, and machine-readable JSON/Markdown endpoints so creators, agencies, and coding agents can audition and cast voices immediately.',
+  },
+  {
+    q: 'What happens to ElevenLabs Default voices on December 31, 2026?',
+    a: 'ElevenLabs is retiring all 19 legacy Default voices (Brian, Liam, Sarah, George, Roger, Chris, Eric, Will, Bill, Daniel, Callum, Charlie, Harry, Alice, Jessica, Laura, Lily, Matilda, and River) on December 31, 2026. Hardcoded API calls, Vapi/Retell assistants, Home Assistant YAML, and n8n workflows must migrate to official free-tier Infinity (∞) IDs or active Voice Library voices before year-end.',
+  },
+  {
+    q: 'Which ElevenLabs TTS model ID should I use in late 2026: eleven_v4, eleven_v3, or eleven_flash_v2_5?',
+    a: 'Use eleven_v4 for flagship pre-rendered audio (YouTube, Shorts, ads, audiobooks across 90+ languages), eleven_flash_v2_5 for ultra-low-latency live voice agents (Vapi, Retell, LiveKit, Twilio), and eleven_v3 for expressive character dialogue with audio tags.',
+  },
+  {
+    q: 'Can Claude Code, Cursor, or Codex query AIVoiceDB without an API key?',
+    a: `Yes. Run "claude mcp add --transport http aivoicedb ${SITE.mcpEndpoint}" (or add the URL in Cursor/Codex). The read-only Streamable HTTP MCP server requires zero signup and exposes 6 tools for casting voices, estimating script runtime, and auditing repos for retiring Dec 31 Voice IDs.`,
+  },
+];
+
+const promptVoicesJson = VOICES.map((v) => ({
+  slug: v.slug,
+  shortName: v.shortName,
+  voiceId: v.voiceId,
+  shareUrl: v.shareUrl,
+  previewAudio: v.previewAudio,
+  measuredWpm: v.measuredWpm,
+  qualityTier: v.qualityTier,
+  primaryUseCase: v.primaryUseCase,
+  headline: v.headline,
+  accent: v.accent,
+  gender: v.gender,
+  categories: v.categories,
+  styleTags: v.styleTags,
+  addsCount: v.addsCount,
+  rank: v.catalogRank,
+}));
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE.url}/#website`,
+      name: SITE.name,
+      url: SITE.url,
+      description: SITE.description,
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: `${SITE.url}/voices?q={search_term_string}`,
+        'query-input': 'required name=search_term_string',
+      },
+    },
+    {
+      '@type': 'Organization',
+      '@id': `${SITE.url}/#org`,
+      name: SITE.name,
+      url: SITE.url,
+      logo: `${SITE.url}/favicon.svg`,
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: homeFaqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="AIVoiceDB — Auditioned ElevenLabs Voice Directory, Dec 31 Swaps & Zero-Key MCP"
+  description="Audition 17 vetted ElevenLabs Voice Library voices with instant MP3 previews, measured WPM, exact 20-char Voice IDs, all 19 Dec 31 Default Voice replacements, a code/n8n scanner, and zero-key MCP."
+  canonicalPath="/"
+  jsonLd={jsonLd}
+>
+  <section class="hero">
+    <div class="container">
+      <div class="eyebrow">Auditioned Voice Index · Zero Login · 11Labs v4 &amp; Flash v2.5 Ready</div>
+      <h1>
+        Cast verified <span class="gradient-ink">ElevenLabs voices</span> in seconds — before you write a line of code.
+      </h1>
+      <p class="hero-sub">
+        Play real studio previews, copy exact 20-char Voice IDs, check measured WPM speaking rates, and migrate all <strong>19 retiring Dec 31, 2026 Default voices</strong> across Vapi, Retell, n8n, CapCut, and ElevenLabs SDKs.
+      </p>
+
+      <!-- Interactive AI Prompt Casting Stage -->
+      <div class="prompt-stage" aria-label="Prompt-style instant voice finder">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px; flex-wrap:wrap;">
+          <span class="mono" style="font-size:0.74rem; color:var(--cyan); font-weight:600; letter-spacing:0.05em;">
+            ● INSTANT CASTING ENGINE — DESCRIBE YOUR PROJECT LIKE A PROMPT
+          </span>
+          <span class="mono" style="font-size:0.72rem; color:var(--ink-3);">
+            Press / to search · Click ▶ to open Studio Dock
+          </span>
+        </div>
+
+        <div class="prompt-input-wrap">
+          <span class="mono" style="color:var(--cyan); font-weight:700;">&gt;_</span>
+          <input
+            id="hero-prompt-input"
+            type="text"
+            class="prompt-input"
+            placeholder="e.g. fast YouTube Shorts hook, Vapi AI support receptionist, deep dark narrator replacing Brian..."
+            aria-label="Describe the voice you need"
+          />
+          <button type="button" class="btn btn-primary btn-sm" id="hero-prompt-go">Match Voices</button>
+        </div>
+
+        <div class="prompt-chips">
+          <button type="button" class="prompt-chip active" data-prompt="YouTube Shorts viral hook CapCut">YouTube Shorts Hook</button>
+          <button type="button" class="prompt-chip" data-prompt="customer service customer support Vapi Retell AI receptionist phone agent">Customer Service / Support AI</button>
+          <button type="button" class="prompt-chip" data-prompt="daily tech finance explainer SaaS demo">Tech / Finance Explainer</button>
+          <button type="button" class="prompt-chip" data-prompt="deep dark true crime thriller replacing Brian">True Crime / Replace Brian</button>
+          <button type="button" class="prompt-chip" data-prompt="warm Southern storyteller Western documentary replacing Bill">Southern Storyteller</button>
+          <button type="button" class="prompt-chip" data-prompt="funny nerd cartoon comedy gaming character">Comedy / Gaming Character</button>
+          <button type="button" class="prompt-chip" data-prompt="whispering ASMR sleep meditation calm female">Whisper ASMR / Sleep</button>
+        </div>
+
+        <div id="hero-prompt-results" class="prompt-results"></div>
+      </div>
+
+      <div class="stats-strip">
+        <div class="stat-box">
+          <div class="stat-val">{VOICES.length}</div>
+          <div class="stat-lbl">Auditioned Studio Voices</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">{formatCount(totalAdds)}+</div>
+          <div class="stat-lbl">Verified Library Saves</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">{formatCount(totalChars)}+</div>
+          <div class="stat-lbl">Annual Production Chars</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" style="color:var(--amber);">19 Swaps</div>
+          <div class="stat-lbl">Dec 31 Default Cutoff Ready</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" style="color:var(--emerald);">Zero-Key</div>
+          <div class="stat-lbl">MCP + CLI + JSON + .md</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="hatch-band" aria-hidden="true"></div>
+
+  <!-- Start Here by Job -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Start Here by Job</h2>
+          <p>Jump straight to the #1 auditioned voice for your exact workflow — play inline or copy the 20-char Voice ID.</p>
+        </div>
+        <a href="/compare" class="btn btn-secondary btn-sm">Open A/B Audition Lab &rarr;</a>
+      </div>
+
+      <div class="grid-3">
+        {jobMatrix.map((row) => {
+          const v = VOICE_BY_SLUG.get(row.voiceSlug)!;
+          return (
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <span class="badge badge-cyan">{v.measuredWpm} WPM · {v.qualityTier}</span>
+                <span class="mono" style="font-size:0.72rem; color:var(--ink-3);">Replaces {row.replaces}</span>
+              </div>
+              <h3 style="font-size:1.1rem;">{row.job}</h3>
+              <div style="display:flex; align-items:center; gap:10px; background:var(--well); border:1px solid var(--line-strong); border-radius:10px; padding:8px 10px;">
+                <button
+                  type="button"
+                  class="play-btn"
+                  style="width:32px;height:32px;font-size:0.76rem;"
+                  data-audio-src={v.previewAudio}
+                  data-audio-label={`${v.shortName} — ${row.job}`}
+                  data-audio-vid={v.voiceId}
+                  data-audio-share={v.shareUrl}
+                  aria-label={`Play ${v.shortName}`}
+                >
+                  ▶
+                </button>
+                <div style="min-width:0; flex:1;">
+                  <div style="font-weight:700; font-size:0.94rem;">
+                    <a href={`/voices/${v.slug}`} style="color:var(--ink);">{v.shortName}</a>
+                  </div>
+                  <div class="mono" style="font-size:0.74rem; color:var(--ink-3);">{v.voiceId}</div>
+                </div>
+                <button
+                  type="button"
+                  class="copy-btn"
+                  data-copy={v.voiceId}
+                  data-copy-label={`Copied ${v.shortName} Voice ID`}
+                >
+                  Copy ID
+                </button>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto; font-size:0.83rem;">
+                <a href={row.guideHref}>Read niche guide &rarr;</a>
+                <a href={v.shareUrl} target="_blank" rel="noopener noreferrer" data-el-voice={v.slug} style="color:var(--ink-2);">
+                  ElevenLabs ↗
+                </a>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Studio Voices -->
+  <section class="section" id="roster" style="padding-top:12px;">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Featured Studio Roster</h2>
+          <p>Hand-auditioned voices with deterministic waveform previews, measured WPM, and honest best-for/skip-for specs.</p>
+        </div>
+        <a href="/voices" class="btn btn-primary btn-sm">Browse all {VOICES.length} voices &rarr;</a>
+      </div>
+
+      <div class="grid-3">
+        {featuredVoices.map((voice, idx) => (
+          <VoiceCard voice={voice} highlight={idx < 4} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <div class="hatch-band" aria-hidden="true"></div>
+
+  <!-- Dec 31 Cutoff Bento -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow eyebrow-amber" style="margin-bottom:10px;">Urgent API &amp; Workflow Migration</div>
+          <h2>Dec 31, 2026 Default Voice Cutoff</h2>
+          <p>Every retiring default mapped to its official free-tier Infinity (∞) ID plus vetted Voice Library upgrades.</p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a href="/scanner" class="btn btn-amber btn-sm">Scan Code / n8n JSON</a>
+          <a href="/dec-31" class="btn btn-secondary btn-sm">All 19 Retiring Voices &rarr;</a>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        {topRetiring.map((r) => (
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <h3 style="font-size:1.12rem;">Replace {r.name}</h3>
+              <span class="badge badge-rose">Retires Dec 31</span>
+            </div>
+            <div class="mono" style="font-size:0.76rem; color:var(--ink-3);">
+              Old ID: <span style="color:#fb7185;">{r.voiceId}</span>
+            </div>
+            <p style="margin:0; font-size:0.87rem; color:var(--ink-2);">
+              Official Infinity ∞: <strong style="color:var(--ink);">{r.infinity.name}</strong>
+              <span class="mono" style="color:var(--emerald); font-size:0.76rem;"> ({r.infinity.voiceId})</span>
+            </p>
+            <div style="margin-top:auto; display:flex; gap:8px; align-items:center;">
+              {r.infinity.previewAudio && (
+                <button
+                  type="button"
+                  class="play-btn"
+                  style="width:30px;height:30px;font-size:0.72rem;"
+                  data-audio-src={r.infinity.previewAudio}
+                  data-audio-label={`${r.infinity.name} (Official ∞ for ${r.name})`}
+                  data-audio-vid={r.infinity.voiceId}
+                  data-audio-share={r.infinity.shareUrl}
+                  aria-label={`Play ${r.infinity.name}`}
+                >
+                  ▶
+                </button>
+              )}
+              <a href={`/replace/${r.slug}`} class="btn btn-secondary btn-sm" style="flex:1;">
+                Compare Swaps &rarr;
+              </a>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy={r.infinity.voiceId}
+                data-copy-label={`Copied ${r.infinity.name} Infinity ID`}
+              >
+                Copy ∞
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Browse by Platform & By Sound (Programmatic SEO Discovery Hub) -->
+  <section class="section" style="padding-top:12px;">
+    <div class="container">
+      <div class="bento-grid">
+        <div class="card bento-span-7">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+            <div>
+              <span class="badge badge-cyan" style="margin-bottom:8px;">By Platform &amp; Tool</span>
+              <h2 style="font-size:1.38rem;">Built for the Stack You Already Use</h2>
+            </div>
+            <a href="/platforms" class="btn btn-secondary btn-sm">All {PLATFORMS.length} &rarr;</a>
+          </div>
+          <p style="margin:0; color:var(--ink-2); font-size:0.9rem;">
+            Platform-specific voice picks, Flash v2.5 vs v4 settings, and copy-paste configs for voice-agent, video, and automation tools.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:4px;">
+            {PLATFORMS.map((p) => (
+              <a href={`/platforms/${p.slug}`} class="chip" style="text-decoration:none;">
+                {p.platformName}
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div class="card bento-span-5">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+            <div>
+              <span class="badge badge-hq" style="margin-bottom:8px;">By Sound &amp; Vibe</span>
+              <h2 style="font-size:1.38rem;">Browse by Acoustic Profile</h2>
+            </div>
+            <a href="/sounds" class="btn btn-secondary btn-sm">All {SOUND_COLLECTIONS.length} &rarr;</a>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:4px;">
+            {SOUND_COLLECTIONS.map((s) => (
+              <a href={`/sounds/${s.slug}`} class="chip" style="text-decoration:none;">
+                {s.shortTitle}
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div class="card card-highlight bento-span-6">
+          <span class="badge badge-cyan" style="align-self:flex-start;">Free Creator &amp; Dev Tools</span>
+          <h2 style="font-size:1.35rem;">Interactive Studio Utilities</h2>
+          <div class="grid-2" style="gap:10px;">
+            <a href="/scanner" class="note-box" style="display:block; color:inherit;">
+              <strong style="color:var(--ink);">Dec 31 Code &amp; n8n Scanner &rarr;</strong>
+              <div style="font-size:0.82rem; color:var(--ink-2); margin-top:3px;">Paste code/.env/JSON to auto-patch retiring IDs.</div>
+            </a>
+            <a href="/tools/wpm-calculator" class="note-box" style="display:block; color:inherit;">
+              <strong style="color:var(--ink);">Script WPM Calculator &rarr;</strong>
+              <div style="font-size:0.82rem; color:var(--ink-2); margin-top:3px;">Exact runtime across all 17 voices by real WPM.</div>
+            </a>
+            <a href="/compare" class="note-box" style="display:block; color:inherit;">
+              <strong style="color:var(--ink);">Side-by-Side Audition Lab &rarr;</strong>
+              <div style="font-size:0.82rem; color:var(--ink-2); margin-top:3px;">Play up to 4 voices back-to-back with share links.</div>
+            </a>
+            <a href="/research/wpm-benchmark" class="note-box" style="display:block; color:inherit;">
+              <strong style="color:var(--ink);">WPM Research Benchmark &rarr;</strong>
+              <div style="font-size:0.82rem; color:var(--ink-2); margin-top:3px;">Measured speaking rates from 125 to 215 WPM.</div>
+            </a>
+          </div>
+        </div>
+
+        <div class="card bento-span-6">
+          <span class="badge badge-hq" style="align-self:flex-start;">Zero-Key MCP &amp; Audit CLI</span>
+          <h2 style="font-size:1.35rem;">For Claude Code, Cursor &amp; Codex</h2>
+          <p style="margin:0; font-size:0.88rem; color:var(--ink-2);">
+            Connect our read-only Streamable HTTP MCP endpoint with zero API keys, or audit any local repo from the terminal.
+          </p>
+          <div class="id-row">
+            <span class="id-code">claude mcp add --transport http aivoicedb {SITE.mcpEndpoint}</span>
+            <button type="button" class="copy-btn" data-copy={`claude mcp add --transport http aivoicedb ${SITE.mcpEndpoint}`} data-copy-label="Copied Claude Code MCP command">Copy</button>
+          </div>
+          <div class="id-row">
+            <span class="id-code">npx {SITE.cliPackage} .</span>
+            <button type="button" class="copy-btn" data-copy={`npx ${SITE.cliPackage} .`} data-copy-label="Copied CLI command">Copy</button>
+          </div>
+          <div style="margin-top:auto; display:flex; gap:8px;">
+            <a href="/mcp" class="btn btn-primary btn-sm">Open Live MCP Tester &rarr;</a>
+            <a href="/llms-full.txt" class="btn btn-secondary btn-sm">/llms-full.txt</a>
+            <a href="/ai.txt" class="btn btn-secondary btn-sm">/ai.txt</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Top Niche Guides -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Casting Guides &amp; Playbooks ({GUIDES.length})</h2>
+          <p>Direct MP3 auditions, exact v4/Flash v2.5 settings, and migration playbooks for every high-volume niche.</p>
+        </div>
+        <a href="/guides" class="btn btn-secondary btn-sm">Browse all {GUIDES.length} Guides &rarr;</a>
+      </div>
+      <div class="grid-3">
+        {topGuides.map((g) => (
+          <a href={`/guides/${g.slug}`} class="card" style="color:inherit;">
+            <div style="display:flex; justify-content:space-between; gap:8px; align-items:center;">
+              <span class="badge badge-cyan">{g.category}</span>
+              <span class="mono" style="font-size:0.72rem; color:var(--ink-3);">{g.recommendedModel}</span>
+            </div>
+            <h3 style="font-size:1.1rem; color:var(--ink);">{g.shortTitle}</h3>
+            <p style="margin:0; font-size:0.86rem; color:var(--ink-2);">{g.subtitle}</p>
+            <span style="margin-top:auto; font-size:0.83rem; color:var(--cyan); font-weight:600;">Read &amp; audition &rarr;</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Questions People Ask (SEO + AEO FAQ) -->
+  <section class="section" style="padding-top:10px;">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Questions People Ask</h2>
+          <p>Quick answers about ElevenLabs Voice IDs, the Dec 31, 2026 Default Voice cutoff, and 2026 TTS models.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        {homeFaqs.map((f, idx) => (
+          <details class="faq-item" open={idx === 0}>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <script id="prompt-voices-data" type="application/json" set:html={JSON.stringify(promptVoicesJson)} />
+
+  <script is:inline>
+    (() => {
+      const voices = JSON.parse(document.getElementById('prompt-voices-data')?.textContent || '[]');
+      const input = document.getElementById('hero-prompt-input');
+      const goBtn = document.getElementById('hero-prompt-go');
+      const out = document.getElementById('hero-prompt-results');
+      const chips = Array.from(document.querySelectorAll('.prompt-chip'));
+
+      function esc(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function scoreVoice(v, qRaw) {
+        const q = qRaw.toLowerCase().trim();
+        const toks = q.split(/[^a-z0-9]+/).filter((t) => t.length >= 2);
+        let score = v.rank * 0.18;
+        const hay = `${v.shortName} ${v.primaryUseCase} ${v.headline} ${v.accent} ${v.gender} ${v.categories.join(' ')} ${v.styleTags.join(' ')}`.toLowerCase();
+        for (const t of toks) {
+          if (v.categories.some((c) => c.includes(t) || t.includes(c))) score += 28;
+          if (v.styleTags.some((s) => s.includes(t) || t.includes(s))) score += 22;
+          if (hay.includes(t)) score += 12;
+        }
+        if (/\b(short|shorts|tiktok|reel|reels|hook|viral|capcut|crayo|reddit|liam|adam)\b/.test(q)) {
+          if (v.slug === 'tim-hook') score += 55;
+          if (v.slug === 'marcus' || v.slug === 'miles') score += 28;
+        }
+        if (/\b(vapi|retell|twilio|livekit|pipecat|support|service|customer|agent|phone|receptionist|ivr|ghl|eric|chris)\b/.test(q)) {
+          if (v.slug === 'joseph') score += 68;
+          if (v.slug === 'marcus' || v.slug === 'logan' || v.slug === 'noah') score += 24;
+        }
+        if (/\b(explainer|news|tech|finance|saas|demo|heygen|commercial|business|daniel)\b/.test(q)) {
+          if (v.slug === 'marcus') score += 52;
+          if (v.slug === 'seth' || v.slug === 'don' || v.slug === 'logan') score += 24;
+        }
+        if (/\b(dark|crime|true|mystery|thriller|horror|noir|brian|deep|george)\b/.test(q)) {
+          if (v.slug === 'jake') score += 55;
+          if (v.slug === 'dean') score += 38;
+          if (v.slug === 'colby' || v.slug === 'don') score += 22;
+        }
+        if (/\b(southern|country|western|texas|americana|bill|roger|wise|mentor)\b/.test(q)) {
+          if (v.slug === 'colby') score += 60;
+          if (v.slug === 'wesley') score += 38;
+        }
+        if (/\b(nerd|cartoon|comedy|funny|animation|gaming|game|npc|harry|sarcastic)\b/.test(q)) {
+          if (v.slug === 'nathan') score += 60;
+          if (v.slug === 'nolan') score += 40;
+          if (v.slug === 'revenant') score += 20;
+        }
+        if (/\b(asmr|whisper|sleep|meditation|calm|female|bedtime)\b/.test(q)) {
+          if (v.slug === 'summer') score += 70;
+          if (v.slug === 'noah') score += 18;
+        }
+        return score;
+      }
+
+      function render(query) {
+        const ranked = [...voices].sort((a, b) => scoreVoice(b, query) - scoreVoice(a, query)).slice(0, 3);
+        out.innerHTML = ranked
+          .map(
+            (v, i) => `
+          <div style="background:var(--well); border:1px solid ${i === 0 ? 'color-mix(in srgb, var(--cyan) 42%, transparent)' : 'var(--line-strong)'}; border-radius:12px; padding:13px; display:flex; flex-direction:column; gap:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <strong style="font-size:1.02rem;"><a href="/voices/${esc(v.slug)}" style="color:var(--ink);">${i === 0 ? '★ ' : ''}${esc(v.shortName)}</a></strong>
+              <span class="badge ${v.qualityTier === 'HQ' ? 'badge-hq' : 'badge-cyan'}">${v.measuredWpm} WPM · ${esc(v.qualityTier)}</span>
+            </div>
+            <div style="font-size:0.81rem; color:var(--ink-2);">${esc(v.primaryUseCase)}</div>
+            <div style="display:flex; align-items:center; gap:7px; margin-top:auto;">
+              <button type="button" class="play-btn" style="width:30px;height:30px;font-size:0.72rem;" data-audio-src="${esc(v.previewAudio)}" data-audio-label="${esc(v.shortName)} (${v.measuredWpm} WPM)" data-audio-vid="${esc(v.voiceId)}" data-audio-share="${esc(v.shareUrl)}" aria-label="Play ${esc(v.shortName)}">▶</button>
+              <span class="mono" style="font-size:0.74rem; color:var(--ink-3); flex:1; overflow:hidden; text-overflow:ellipsis;">${esc(v.voiceId)}</span>
+              <button type="button" class="copy-btn" data-copy="${esc(v.voiceId)}" data-copy-label="Copied ${esc(v.shortName)} Voice ID">Copy</button>
+              <a href="${esc(v.shareUrl)}" target="_blank" rel="noopener noreferrer" data-el-voice="${esc(v.slug)}" class="btn btn-secondary btn-sm" style="padding:4px 8px;">↗</a>
+            </div>
+          </div>`
+          )
+          .join('');
+      }
+
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          chips.forEach((c) => c.classList.remove('active'));
+          chip.classList.add('active');
+          const p = chip.getAttribute('data-prompt') || '';
+          if (input) input.value = p;
+          render(p);
+        });
+      });
+
+      goBtn?.addEventListener('click', () => render(input?.value || 'YouTube Shorts viral hook'));
+      input?.addEventListener('input', () => render(input.value || 'YouTube Shorts viral hook'));
+      input?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') render(input.value || 'YouTube Shorts viral hook');
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === '/' && document.activeElement?.tagName !== 'INPUT' && document.activeElement?.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          input?.focus();
+        }
+      });
+
+      render('YouTube Shorts viral hook CapCut');
+    })();
+  </script>
+</BaseLayout>

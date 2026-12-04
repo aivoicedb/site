@@ -1,0 +1,125 @@
+---
+import type { VoiceProfile } from '../data/voices';
+import { formatCount } from '../data/voices';
+
+interface Props {
+  voice: VoiceProfile;
+  highlight?: boolean;
+  compact?: boolean;
+}
+
+const { voice, highlight = false, compact = false } = Astro.props;
+
+// Deterministic acoustic waveform silhouette seeded from voiceId + WPM
+const bars = Array.from({ length: 28 }, (_, i) => {
+  const code = voice.voiceId.charCodeAt(i % voice.voiceId.length);
+  const wave = Math.sin((i / 27) * Math.PI) * 0.55 + 0.45;
+  const jitter = ((code * (i + 3)) % 17) / 17;
+  return Math.max(22, Math.min(100, Math.round((wave * 0.65 + jitter * 0.35) * 100)));
+});
+---
+
+<article
+  class:list={['card', highlight ? 'card-highlight' : '']}
+  data-voice-card
+  data-name={voice.shortName.toLowerCase()}
+  data-search={`${voice.shortName} ${voice.fullName} ${voice.primaryUseCase} ${voice.accent} ${voice.styleTags.join(' ')} ${voice.categories.join(' ')} ${voice.voiceId}`.toLowerCase()}
+  data-categories={voice.categories.join(',')}
+  data-quality={voice.qualityTier}
+  data-wpm={voice.measuredWpm}
+  data-adds={voice.addsCount}
+  data-rank={voice.catalogRank}
+>
+  <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+    <div>
+      <h3 style="font-size:1.22rem;">
+        <a href={`/voices/${voice.slug}`} style="color:var(--ink);">{voice.shortName}</a>
+      </h3>
+      <div style="font-size:0.8rem; color:var(--ink-2); margin-top:2px;">
+        {voice.primaryUseCase}
+      </div>
+    </div>
+    <div class="badges" style="justify-content:flex-end;">
+      <span class:list={['badge', voice.qualityTier === 'HQ' ? 'badge-hq' : 'badge-cyan']}>
+        {voice.qualityTier}
+      </span>
+      <span class="badge">{voice.measuredWpm} WPM</span>
+    </div>
+  </div>
+
+  <p style="margin:0; font-size:0.89rem; color:var(--ink-2);">
+    {voice.headline}
+  </p>
+
+  <div class="audio-bar">
+    <button
+      type="button"
+      class="play-btn"
+      data-audio-src={voice.previewAudio}
+      data-audio-label={`${voice.shortName} (${voice.measuredWpm} WPM ${voice.qualityTier})`}
+      data-audio-vid={voice.voiceId}
+      data-audio-share={voice.shareUrl}
+      aria-label={`Play ${voice.shortName} preview`}
+    >
+      ▶
+    </button>
+    <div class="audio-meta">
+      <div class="waveform-bars" aria-hidden="true">
+        {bars.map((h, idx) => (
+          <span
+            class="waveform-bar"
+            style={`height:${h}%; animation-delay:${(idx % 6) * 0.11}s;`}
+          />
+        ))}
+      </div>
+      <div class="audio-progress">
+        <div class="audio-progress-fill"></div>
+      </div>
+      <div class="audio-caption">
+        <span>{voice.accent} · {voice.gender} · {voice.recommendedSettings.model}</span>
+        <span data-audio-time>{voice.previewDurationSec.toFixed(1)}s</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="id-row">
+    <span class="id-code" title="ElevenLabs Voice ID">{voice.voiceId}</span>
+    <button
+      type="button"
+      class="copy-btn"
+      data-copy={voice.voiceId}
+      data-copy-label={`Copied ${voice.shortName} Voice ID (${voice.voiceId})`}
+    >
+      Copy ID
+    </button>
+  </div>
+
+  {!compact && (
+    <div class="badges">
+      <span class="badge">{formatCount(voice.addsCount)} adds</span>
+      <span class="badge">{formatCount(voice.chars1y)} chars/yr</span>
+      {voice.styleTags.slice(0, 3).map((tag) => (
+        <span class="badge">#{tag}</span>
+      ))}
+    </div>
+  )}
+
+  <div style="display:flex; gap:8px; margin-top:auto; padding-top:4px; flex-wrap:wrap;">
+    <a
+      href={voice.shareUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="btn btn-primary btn-sm"
+      data-el-voice={voice.slug}
+      style="flex:1;"
+    >
+      Open in ElevenLabs ↗
+    </a>
+    <a href={`/voices/${voice.slug}`} class="btn btn-secondary btn-sm">
+      Specs &amp; Code
+    </a>
+    <a href={`/compare?voices=${voice.slug}`} class="btn btn-secondary btn-sm" title="Compare in Audition Lab">
+      A/B
+    </a>
+  </div>
+</article>

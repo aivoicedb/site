@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { TEMPLATES } from '../data/templates';
+import { VOICE_BY_SLUG } from '../data/voices';
+---
+
+<BaseLayout
+  title="Dec-31 Safe ElevenLabs Templates for Vapi, Retell, n8n, LiveKit & Home Assistant"
+  description="Copy-paste JSON, Python, TypeScript, and YAML templates pre-configured with active ElevenLabs Voice Library IDs and official Infinity free-tier fallbacks."
+  canonicalPath="/templates"
+>
+  <section class="hero" style="padding-bottom:18px;">
+    <div class="container">
+      <div class="eyebrow">Production Templates · Zero Retiring Default IDs</div>
+      <h1>Ready-to-Import ElevenLabs Workflow Templates</h1>
+      <p class="hero-sub">
+        Drop-in configs for <strong>Vapi</strong>, <strong>Retell</strong>, <strong>n8n</strong>, <strong>LiveKit</strong>, <strong>Home Assistant</strong>, and the official <strong>Node SDK</strong> — pre-verified against the December 31, 2026 cutoff with both HQ Voice Library picks and official Infinity free-tier fallbacks.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:10px;">
+    <div class="container" style="display:flex; flex-direction:column; gap:20px;">
+      {TEMPLATES.map((tpl) => {
+        const v = VOICE_BY_SLUG.get(tpl.recommendedVoiceSlug);
+        return (
+          <article class="card" id={tpl.slug}>
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
+              <div>
+                <div class="badges" style="margin-bottom:8px;">
+                  <span class="badge badge-cyan">{tpl.platform}</span>
+                  {v && <span class="badge badge-hq">Featured Voice: {v.shortName} ({v.voiceId})</span>}
+                  <span class="badge">Free Fallback: {tpl.infinityFallbackName}</span>
+                </div>
+                <h2 style="font-size:1.3rem;">{tpl.title}</h2>
+                <p style="margin:6px 0 0; color:var(--text-muted); font-size:0.9rem;">{tpl.description}</p>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button
+                  type="button"
+                  class="btn btn-primary btn-sm"
+                  data-copy={tpl.code}
+                  data-copy-label={`Copied ${tpl.platform} template`}
+                >
+                  Copy Template
+                </button>
+                {v && <a href={`/voices/${v.slug}`} class="btn btn-secondary btn-sm">Audition {v.shortName}</a>}
+              </div>
+            </div>
+            <div class="code-block">
+              <pre>{tpl.code}</pre>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+</BaseLayout>
