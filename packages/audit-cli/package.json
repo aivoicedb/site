@@ -4,7 +4,7 @@
   "description": "Scan repositories for ElevenLabs Default Voice IDs retiring December 31, 2026 and optionally replace them with official free-tier Infinity IDs.",
   "type": "module",
   "bin": {
-    "aivoicedb-audit": "./bin/aivoicedb-audit.mjs"
+    "aivoicedb-audit": "bin/aivoicedb-audit.mjs"
   },
   "keywords": [
     "elevenlabs",
@@ -25,7 +25,7 @@
   "homepage": "https://aivoicedb.com/dec-31",
   "repository": {
     "type": "git",
-    "url": "https://github.com/aivoicedb/site.git",
+    "url": "git+https://github.com/aivoicedb/site.git",
     "directory": "packages/audit-cli"
   },
   "engines": {
