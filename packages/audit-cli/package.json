@@ -17,11 +17,16 @@
     "n8n",
     "mcp"
   ],
+  "files": [
+    "bin",
+    "README.md"
+  ],
   "license": "MIT",
   "homepage": "https://aivoicedb.com/dec-31",
   "repository": {
     "type": "git",
-    "url": "https://github.com/aivoicedb/aivoicedb-audit"
+    "url": "https://github.com/aivoicedb/site.git",
+    "directory": "packages/audit-cli"
   },
   "engines": {
     "node": ">=18"
