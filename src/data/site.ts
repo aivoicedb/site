@@ -33,8 +33,8 @@ export const AFFILIATES = {
     key: 'elevenlabs',
     label: 'ElevenLabs',
     cta: 'Get ElevenLabs API Key ↗',
-    url: 'https://elevenlabs.io/app/sign-up',
-    isAffiliate: false,
+    url: 'https://try.elevenlabs.io/xw1yzu6a8l1s',
+    isAffiliate: true,
   },
   vapi: {
     key: 'vapi',
