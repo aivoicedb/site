@@ -886,6 +886,43 @@ export const GUIDES: BuyerGuide[] = [
       },
     ],
   },
+  {
+    slug: 'multilingual-ai-voiceover-and-dubbing',
+    title: 'Best ElevenLabs Voices for Multilingual Dubbing & Global Channels (30+ Languages, 2026)',
+    shortTitle: 'Multilingual & Dubbing (30+ Langs)',
+    category: 'Technical & Migration',
+    subtitle: 'Cross-lingual studio PVCs that retain crisp tone and pacing across Spanish, Portuguese, German, French, Japanese, and 30+ languages.',
+    description:
+      'Use studio-grade English ElevenLabs PVCs across 30+ languages on eleven_v4, eleven_v3, and eleven_flash_v2_5 for global YouTube dubbing, SaaS localization, and multilingual phone agents.',
+    primaryPickSlug: 'marcus',
+    runnerUpSlugs: ['joseph', 'tim-hook', 'jake', 'don'],
+    targetAudience: 'Global faceless YouTube networks, Spanish/Portuguese/German dubbing studios, international SaaS & support teams',
+    recommendedModel: 'eleven_v4',
+    keyCriteria: [
+      'Clean consonant articulation in English studio masters translates directly into clearer Spanish, German, Portuguese, and French cross-lingual synthesis',
+      'Consistent timbre across English and localized tracks so multi-language brand channels share one recognizable host',
+      'Compatible with both eleven_v4 (highest cross-lingual fidelity across 90+ languages) and eleven_flash_v2_5 (low-latency multilingual phone agents)',
+    ],
+    tips: [
+      'Use Marcus (egdQA558M1sKeWXK6DIf, 206 WPM HQ) on eleven_v4 to localize daily tech, business, and explainer channels into Spanish, Portuguese, German, and French.',
+      'Use Joseph (8fcyCHOzlKDlxh1InJSf, 177 WPM HQ) on eleven_flash_v2_5 for bilingual English/Spanish customer support and AI receptionists.',
+      'Use Tim Hook (apOzcbHULxCnvWfHPd41, 215 WPM HQ) to dub high-retention Shorts into global markets while keeping fast hook pacing.',
+    ],
+    avoidMistakes: [
+      'Never run translated scripts at literal English word counts — Spanish and German translations run 15–25% longer than English, so tighten localized drafts to match video cuts.',
+      'Avoid cranking style above 0.35 on cross-lingual tracks; lower style (0.15–0.25) keeps non-English pronunciation tighter.',
+    ],
+    faqs: [
+      {
+        q: 'Can English ElevenLabs Professional Voice Clones speak Spanish, German, Portuguese, or French?',
+        a: 'Yes. Using eleven_v4, eleven_v3, or eleven_flash_v2_5, studio-grade English PVCs like Marcus (egdQA558M1sKeWXK6DIf), Joseph (8fcyCHOzlKDlxh1InJSf), and Tim Hook (apOzcbHULxCnvWfHPd41) synthesize natural speech across 30+ to 90+ languages while keeping the same vocal identity.',
+      },
+      {
+        q: 'Which ElevenLabs model should I pick for multilingual dubbing vs. bilingual voice agents?',
+        a: 'Pick eleven_v4 for pre-rendered YouTube dubbing, courses, and ads where natural accent and emotion matter most; pick eleven_flash_v2_5 for real-time multilingual phone agents (Vapi, Retell, LiveKit) where ~75ms latency is critical.',
+      },
+    ],
+  },
 ];
 
 export const GUIDE_BY_SLUG = new Map(GUIDES.map((g) => [g.slug, g]));

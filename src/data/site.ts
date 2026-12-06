@@ -40,8 +40,8 @@ export const AFFILIATES = {
     key: 'vapi',
     label: 'Vapi AI',
     cta: 'Launch on Vapi AI ↗',
-    url: 'https://vapi.ai/',
-    isAffiliate: false,
+    url: 'https://vapi.ai/?aff=aivoicedb',
+    isAffiliate: true,
   },
   retell: {
     key: 'retell',
