@@ -68,8 +68,8 @@ export const AFFILIATES = {
     key: 'gohighlevel',
     label: 'GoHighLevel',
     cta: 'Try GoHighLevel ↗',
-    url: 'https://www.gohighlevel.com/',
-    isAffiliate: false,
+    url: 'https://www.gohighlevel.com/?fp_ref=aivoicedb',
+    isAffiliate: true,
   },
   heygen: {
     key: 'heygen',
