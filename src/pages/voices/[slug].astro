@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import VoiceCard from '../../components/VoiceCard.astro';
 import { VOICES, formatCount, type VoiceProfile } from '../../data/voices';
 import { RETIRING_VOICES } from '../../data/retiring-voices';
-import { SITE } from '../../data/site';
+import { SITE, AFFILIATES, partnerRel } from '../../data/site';
 
 export function getStaticPaths() {
   return VOICES.map((voice) => ({
@@ -99,6 +99,7 @@ const jsonLd = {
         <span class="badge">{formatCount(voice.addsCount)} library saves</span>
         <span class="badge">{formatCount(voice.chars1y)} chars/yr</span>
         <span class="badge">{voice.noticePeriodDays}d notice period</span>
+        <span class="badge badge-cyan">Multilingual &amp; Dubbing Ready (30+ langs)</span>
       </div>
 
       <h1>{voice.shortName}</h1>
@@ -165,6 +166,20 @@ const jsonLd = {
             >
               A/B Compare
             </a>
+          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-top:4px;">
+            <a
+              href={AFFILIATES.elevenlabs.url}
+              target="_blank"
+              rel={partnerRel(AFFILIATES.elevenlabs)}
+              class="btn btn-secondary btn-sm"
+              data-affiliate-key="elevenlabs"
+            >
+              New to ElevenLabs? {AFFILIATES.elevenlabs.cta}
+            </a>
+            <span style="font-size:0.75rem; color:var(--text-dim);">
+              Works across 30+ languages via v4 / v3 / Flash v2.5{AFFILIATES.elevenlabs.isAffiliate ? ' · Partner link' : ''}
+            </span>
           </div>
           <div style="margin-top:auto; padding-top:8px; border-top:1px solid var(--border); font-size:0.82rem; color:var(--text-muted);">
             Recommended settings: <span class="mono" style="color:#e2e8f0;">{voice.recommendedSettings.model}</span> ·
@@ -248,6 +263,26 @@ const jsonLd = {
           </div>
           <div class="code-block"><pre>{vapiSnippet}</pre></div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:4px; padding-bottom:10px;">
+    <div class="container">
+      <div class="card card-highlight" style="flex-direction:row; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;">
+        <div style="max-width:680px;">
+          <div class="badges" style="margin-bottom:8px;">
+            <span class="badge badge-hq">Custom Studio &amp; Brand Voice</span>
+            <span class="badge">Live Pickups or Private Session</span>
+          </div>
+          <h2 style="font-size:1.22rem;">Need Custom Live Pickups or a Dedicated Brand Voice?</h2>
+          <p style="margin:6px 0 0; font-size:0.9rem; color:var(--text-muted);">
+            Like {voice.shortName}’s tone for a flagship campaign, IVR tree, or broadcast spot? Book custom live studio pickups or commission a separate, dedicated private recording session tailored to your brand.
+          </p>
+        </div>
+        <a href="/custom-voice" class="btn btn-primary">
+          Request Custom Voice Brief &rarr;
+        </a>
       </div>
     </div>
   </section>

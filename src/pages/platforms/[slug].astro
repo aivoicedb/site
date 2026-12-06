@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import VoiceCard from '../../components/VoiceCard.astro';
 import { PLATFORMS, type PlatformGuide } from '../../data/platforms';
 import { VOICE_BY_SLUG, type VoiceProfile } from '../../data/voices';
-import { SITE } from '../../data/site';
+import { SITE, AFFILIATES, PLATFORM_AFFILIATE_MAP, partnerRel } from '../../data/site';
 
 export function getStaticPaths() {
   return PLATFORMS.map((platform) => ({
@@ -22,6 +22,9 @@ const voices = platform.primaryVoiceSlugs
   .filter((v): v is VoiceProfile => Boolean(v));
 const compareSlugs = voices.slice(0, 4).map((v) => v.slug).join(',');
 const otherPlatforms = PLATFORMS.filter((x) => x.slug !== platform.slug);
+const mappedPartnerKey = PLATFORM_AFFILIATE_MAP[platform.slug];
+const platformPartner = mappedPartnerKey ? AFFILIATES[mappedPartnerKey] : null;
+const showDistinctPlatformPartner = Boolean(platformPartner && platformPartner.key !== 'elevenlabs');
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -58,7 +61,32 @@ const jsonLd = {
       <div class="hero-actions">
         <a href={`/compare?voices=${compareSlugs}`} class="btn btn-primary">Compare {platform.platformName} Picks &rarr;</a>
         <a href="/scanner" class="btn btn-amber">Scan Config for Retiring IDs</a>
+        {showDistinctPlatformPartner && platformPartner && (
+          <a
+            href={platformPartner.url}
+            target="_blank"
+            rel={partnerRel(platformPartner)}
+            class="btn btn-secondary"
+            data-affiliate-key={platformPartner.key}
+          >
+            {platformPartner.cta}
+          </a>
+        )}
+        <a
+          href={AFFILIATES.elevenlabs.url}
+          target="_blank"
+          rel={partnerRel(AFFILIATES.elevenlabs)}
+          class="btn btn-secondary"
+          data-affiliate-key="elevenlabs"
+        >
+          {AFFILIATES.elevenlabs.cta}
+        </a>
       </div>
+      {(AFFILIATES.elevenlabs.isAffiliate || platformPartner?.isAffiliate) && (
+        <p style="margin:8px 0 0; font-size:0.76rem; color:var(--ink-2);">
+          Disclosure: External platform signup links may be organic partner links at no extra cost to you.
+        </p>
+      )}
     </div>
   </section>
 

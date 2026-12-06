@@ -7,6 +7,8 @@ export interface WorkflowTemplate {
   infinityFallbackName: string;
   infinityFallbackId: string;
   language: string;
+  downloadUrl?: string;
+  downloadFilename?: string;
   code: string;
 }
 
@@ -61,13 +63,15 @@ export const TEMPLATES: WorkflowTemplate[] = [
   {
     slug: 'n8n-shorts-tts-node',
     platform: 'n8n',
-    title: 'n8n Automated YouTube Shorts TTS HTTP Request Node',
+    title: 'n8n Automated YouTube Shorts Hook Workflow (Tim Hook, 215 WPM)',
     description:
-      'Paste directly into an n8n workflow canvas to replace retiring Liam/Will/Adam default nodes with Tim Hook (215 WPM HQ Shorts voice).',
+      'Complete importable n8n workflow replacing retiring Liam/Will/Adam default nodes with Tim Hook (215 WPM HQ Shorts voice) + Lawrence Infinity fallback.',
     recommendedVoiceSlug: 'tim-hook',
     infinityFallbackName: 'Lawrence - Bright and Informative',
     infinityFallbackId: 'ktkP7Nsj67dw2zcplQYt',
     language: 'json',
+    downloadUrl: '/downloads/n8n/n8n-shorts-tim-hook.json',
+    downloadFilename: 'n8n-shorts-tim-hook.json',
     code: `{
   "nodes": [
     {
@@ -92,6 +96,113 @@ export const TEMPLATES: WorkflowTemplate[] = [
       }
     }
   ]
+}`,
+  },
+  {
+    slug: 'n8n-customer-support-joseph',
+    platform: 'n8n',
+    title: 'n8n Customer Support & IVR Voice Webhook (Joseph, Flash v2.5)',
+    description:
+      'Webhook-to-MP3 customer support workflow using Joseph (415M+ chars/yr HQ) on eleven_flash_v2_5 with streaming latency optimization and Eddie Infinity fallback.',
+    recommendedVoiceSlug: 'joseph',
+    infinityFallbackName: 'Eddie - Natural and Helpful',
+    infinityFallbackId: 'l7kNoIfnJKPg7779LI2t',
+    language: 'json',
+    downloadUrl: '/downloads/n8n/n8n-customer-support-joseph.json',
+    downloadFilename: 'n8n-customer-support-joseph.json',
+    code: `{
+  "name": "Customer Support Voice Webhook (Joseph)",
+  "webhookPath": "support-voice-reply",
+  "ttsRequest": {
+    "url": "https://api.elevenlabs.io/v1/text-to-speech/8fcyCHOzlKDlxh1InJSf?optimize_streaming_latency=3",
+    "model_id": "eleven_flash_v2_5",
+    "voice_settings": {
+      "stability": 0.58,
+      "similarity_boost": 0.78,
+      "style": 0.15,
+      "use_speaker_boost": true
+    }
+  },
+  "_fallback_free_tier_infinity_voiceId": "l7kNoIfnJKPg7779LI2t"
+}`,
+  },
+  {
+    slug: 'n8n-daily-explainer-marcus',
+    platform: 'n8n',
+    title: 'n8n Daily Tech & Finance Explainer Audio Pipeline (Marcus, v4)',
+    description:
+      'Scheduled daily news/explainer audio generator pre-wired to Marcus (206 WPM HQ) on eleven_v4 for faceless YouTube, podcasts, or HeyGen avatar feeds.',
+    recommendedVoiceSlug: 'marcus',
+    infinityFallbackName: 'Caleb - Trusted Guide',
+    infinityFallbackId: 'AaOhDHYJ1XLZk74lXhdE',
+    language: 'json',
+    downloadUrl: '/downloads/n8n/n8n-daily-explainer-marcus.json',
+    downloadFilename: 'n8n-daily-explainer-marcus.json',
+    code: `{
+  "name": "Daily Tech & Finance Explainer (Marcus)",
+  "schedule": "Every 24 hours",
+  "ttsRequest": {
+    "url": "https://api.elevenlabs.io/v1/text-to-speech/egdQA558M1sKeWXK6DIf",
+    "model_id": "eleven_v4",
+    "voice_settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.78,
+      "style": 0.25,
+      "use_speaker_boost": true
+    }
+  },
+  "_fallback_free_tier_infinity_voiceId": "AaOhDHYJ1XLZk74lXhdE"
+}`,
+  },
+  {
+    slug: 'n8n-comedy-trivia-nathan',
+    platform: 'n8n',
+    title: 'n8n Comedy, Gaming & Trivia Character Voice Bot (Nathan, v3)',
+    description:
+      'Expressive character dialogue workflow using Nathan (169 WPM comedy/gaming voice) on eleven_v3 with Kaelen Infinity fallback for Harry replacements.',
+    recommendedVoiceSlug: 'nathan',
+    infinityFallbackName: 'Kaelen - Crisp Energetic Gamer',
+    infinityFallbackId: '10NkTYmU7tSz3Kkl3Lex',
+    language: 'json',
+    downloadUrl: '/downloads/n8n/n8n-comedy-trivia-nathan.json',
+    downloadFilename: 'n8n-comedy-trivia-nathan.json',
+    code: `{
+  "name": "Comedy & Trivia Character Bot (Nathan)",
+  "ttsRequest": {
+    "url": "https://api.elevenlabs.io/v1/text-to-speech/g2W4HAjKvdW93AmsjsOx",
+    "model_id": "eleven_v3",
+    "voice_settings": {
+      "stability": 0.35,
+      "similarity_boost": 0.78,
+      "style": 0.45,
+      "use_speaker_boost": true
+    }
+  },
+  "_fallback_free_tier_infinity_voiceId": "10NkTYmU7tSz3Kkl3Lex"
+}`,
+  },
+  {
+    slug: 'gohighlevel-dec31-receptionist',
+    platform: 'GoHighLevel',
+    title: 'GoHighLevel Dec-31 Safe AI Receptionist Blueprint (National + Southern Home Services)',
+    description:
+      'Agency-ready GHL Voice AI receptionist blueprint bundling Joseph (national SMB/clinics) plus Colby & Wesley (Southern home services, HVAC, roofing) on eleven_flash_v2_5.',
+    recommendedVoiceSlug: 'joseph',
+    infinityFallbackName: 'Eddie - Natural and Helpful',
+    infinityFallbackId: 'l7kNoIfnJKPg7779LI2t',
+    language: 'json',
+    downloadUrl: '/downloads/ghl-dec31-safe-receptionist.json',
+    downloadFilename: 'ghl-dec31-safe-receptionist.json',
+    code: `{
+  "blueprint": "GoHighLevel Voice AI — Dec-31 Safe Receptionist",
+  "model": "eleven_flash_v2_5",
+  "national_receptionist_voiceId": "8fcyCHOzlKDlxh1InJSf",
+  "southern_home_services_voiceId": "XXxEgZQUteXm4aqJs5PQ",
+  "southern_hq_alternate_voiceId": "L7tnZ2Iaul3XxXEBVYoz",
+  "free_tier_infinity_fallbacks": {
+    "national": "l7kNoIfnJKPg7779LI2t",
+    "southern": "FrS6cKLB1wg4WYgPa9GW"
+  }
 }`,
   },
   {

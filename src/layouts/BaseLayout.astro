@@ -143,6 +143,7 @@ const navItems = [
               <li><a href="/scanner">Code &amp; n8n Voice ID Scanner</a></li>
               <li><a href="/tools/wpm-calculator">Script WPM &amp; Length Calculator</a></li>
               <li><a href="/research/wpm-benchmark">WPM Benchmark Research</a></li>
+              <li><a href="/custom-voice">Custom Live Pickups &amp; Brand Voice</a></li>
             </ul>
           </div>
           <div>
@@ -403,6 +404,11 @@ const navItems = [
           const elLink = e.target.closest('a[data-el-voice]');
           if (elLink) {
             trackEvent('open_elevenlabs', { slug: elLink.getAttribute('data-el-voice') });
+          }
+
+          const affLink = e.target.closest('a[data-affiliate-key]');
+          if (affLink) {
+            trackEvent('affiliate_click', { key: affLink.getAttribute('data-affiliate-key') });
           }
         });
       })();

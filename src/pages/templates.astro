@@ -2,11 +2,12 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { TEMPLATES } from '../data/templates';
 import { VOICE_BY_SLUG } from '../data/voices';
+import { AFFILIATES, SITE, partnerRel } from '../data/site';
 ---
 
 <BaseLayout
-  title="Dec-31 Safe ElevenLabs Templates for Vapi, Retell, n8n, LiveKit & Home Assistant"
-  description="Copy-paste JSON, Python, TypeScript, and YAML templates pre-configured with active ElevenLabs Voice Library IDs and official Infinity free-tier fallbacks."
+  title="Dec-31 Safe ElevenLabs Templates for n8n, GoHighLevel, Vapi, Retell & LiveKit"
+  description="Copy-paste and downloadable JSON, Python, TypeScript, and YAML templates pre-configured with active ElevenLabs Voice Library IDs and official Infinity free-tier fallbacks."
   canonicalPath="/templates"
 >
   <section class="hero" style="padding-bottom:18px;">
@@ -14,8 +15,35 @@ import { VOICE_BY_SLUG } from '../data/voices';
       <div class="eyebrow">Production Templates · Zero Retiring Default IDs</div>
       <h1>Ready-to-Import ElevenLabs Workflow Templates</h1>
       <p class="hero-sub">
-        Drop-in configs for <strong>Vapi</strong>, <strong>Retell</strong>, <strong>n8n</strong>, <strong>LiveKit</strong>, <strong>Home Assistant</strong>, and the official <strong>Node SDK</strong> — pre-verified against the December 31, 2026 cutoff with both HQ Voice Library picks and official Infinity free-tier fallbacks.
+        Downloadable <strong>n8n</strong> workflows, <strong>GoHighLevel</strong> AI Receptionist blueprints, and drop-in configs for <strong>Vapi</strong>, <strong>Retell</strong>, <strong>LiveKit</strong>, <strong>Home Assistant</strong>, and the official <strong>Node SDK</strong> — pre-verified against the December 31, 2026 cutoff with both HQ Voice Library picks and official Infinity free-tier fallbacks.
       </p>
+      <div class="hero-actions">
+        <a
+          href={`${SITE.githubOrg}/n8n-elevenlabs-workflows`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary"
+        >
+          n8n &amp; GHL Starter Repo on GitHub ↗
+        </a>
+        <a
+          href={`${SITE.githubOrg}/voice-agent-starters`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-secondary"
+        >
+          Vapi / Retell / LiveKit Repo ↗
+        </a>
+        <a
+          href={AFFILIATES.elevenlabs.url}
+          target="_blank"
+          rel={partnerRel(AFFILIATES.elevenlabs)}
+          class="btn btn-secondary"
+          data-affiliate-key="elevenlabs"
+        >
+          {AFFILIATES.elevenlabs.cta}
+        </a>
+      </div>
     </div>
   </section>
 
@@ -35,10 +63,19 @@ import { VOICE_BY_SLUG } from '../data/voices';
                 <h2 style="font-size:1.3rem;">{tpl.title}</h2>
                 <p style="margin:6px 0 0; color:var(--text-muted); font-size:0.9rem;">{tpl.description}</p>
               </div>
-              <div style="display:flex; gap:8px;">
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                {tpl.downloadUrl && (
+                  <a
+                    href={tpl.downloadUrl}
+                    download={tpl.downloadFilename}
+                    class="btn btn-primary btn-sm"
+                  >
+                    Download JSON ↓
+                  </a>
+                )}
                 <button
                   type="button"
-                  class="btn btn-primary btn-sm"
+                  class:list={['btn', 'btn-sm', tpl.downloadUrl ? 'btn-secondary' : 'btn-primary']}
                   data-copy={tpl.code}
                   data-copy-label={`Copied ${tpl.platform} template`}
                 >
@@ -53,6 +90,16 @@ import { VOICE_BY_SLUG } from '../data/voices';
           </article>
         );
       })}
+
+      <div class="card card-highlight" style="flex-direction:row; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;">
+        <div style="max-width:680px;">
+          <h2 style="font-size:1.2rem;">Deploying a Brand-Specific Voice Agent or Broadcast Campaign?</h2>
+          <p style="margin:6px 0 0; font-size:0.9rem; color:var(--text-muted);">
+            Request custom studio pickups or commission a dedicated private brand voice recording session for your agency or product.
+          </p>
+        </div>
+        <a href="/custom-voice" class="btn btn-primary">Custom Voice Inquiry &rarr;</a>
+      </div>
     </div>
   </section>
 </BaseLayout>

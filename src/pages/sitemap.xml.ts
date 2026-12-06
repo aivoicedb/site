@@ -19,6 +19,8 @@ export const GET: APIRoute = () => {
     { loc: '/platforms', priority: '0.9', changefreq: 'weekly' },
     { loc: '/guides', priority: '0.9', changefreq: 'weekly' },
     { loc: '/templates', priority: '0.9', changefreq: 'weekly' },
+    { loc: '/custom-voice', priority: '0.88', changefreq: 'monthly' },
+    { loc: '/custom-voice.md', priority: '0.78', changefreq: 'monthly' },
     { loc: '/mcp', priority: '0.9', changefreq: 'weekly' },
     { loc: '/llms.txt', priority: '0.8', changefreq: 'daily' },
     { loc: '/llms-full.txt', priority: '0.8', changefreq: 'daily' },

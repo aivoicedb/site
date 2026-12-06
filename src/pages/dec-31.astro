@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { RETIRING_VOICES, LEGACY_PREMADE_VOICES } from '../data/retiring-voices';
 import { VOICE_BY_SLUG, type VoiceProfile } from '../data/voices';
-import { SITE } from '../data/site';
+import { SITE, AFFILIATES, partnerRel } from '../data/site';
 
 function getUpgrades(slugs: string[]): VoiceProfile[] {
   return slugs.map((s) => VOICE_BY_SLUG.get(s)).filter((v): v is VoiceProfile => Boolean(v));
@@ -58,6 +58,15 @@ const faqJsonLd = {
         <a href="/scanner" class="btn btn-amber">Paste &amp; Scan Code / n8n JSON</a>
         <a href="/dec-31.json" class="btn btn-secondary">Download JSON Table</a>
         <a href="/dec-31.md" class="btn btn-secondary">Markdown Version (.md)</a>
+        <a
+          href={AFFILIATES.elevenlabs.url}
+          target="_blank"
+          rel={partnerRel(AFFILIATES.elevenlabs)}
+          class="btn btn-secondary"
+          data-affiliate-key="elevenlabs"
+        >
+          {AFFILIATES.elevenlabs.cta}
+        </a>
       </div>
     </div>
   </section>

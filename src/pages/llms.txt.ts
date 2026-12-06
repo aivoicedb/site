@@ -30,6 +30,8 @@ export const GET: APIRoute = () => {
     `- [Dec 31 Cutoff JSON](${SITE.url}/dec-31.json): All 19 retiring Default IDs + 9 legacy premade IDs -> official Infinity swaps`,
     `- [Zero-Key Streamable HTTP MCP Server](${SITE.mcpEndpoint}): Tools: match_voices, browse_voices, get_voice, check_deprecated_voice_ids, get_dec31_replacement, estimate_script_duration`,
     `- [Dec 31 Code & n8n Voice ID Scanner](${SITE.url}/scanner) · CLI: \`npx ${SITE.cliPackage} .\``,
+    `- [Ready-to-Import n8n, Vapi, Retell, LiveKit & GoHighLevel Templates](${SITE.url}/templates): Downloadable Dec-31 safe JSON workflows & agent configs`,
+    `- [Custom Studio Pickups & Dedicated Brand Voice](${SITE.url}/custom-voice.md): Book custom live studio reads or separate private brand voice recording sessions (${SITE.contactEmail})`,
     `- [Script WPM & Length Calculator](${SITE.url}/tools/wpm-calculator) · [WPM Benchmark Research](${SITE.url}/research/wpm-benchmark.md)`,
     '',
     '## All 17 Auditioned Voices (Markdown Twins)',

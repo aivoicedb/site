@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+
+const briefTemplate = `Subject: Custom Brand Voice / Live Studio Pickup Inquiry
+
+Brand / Agency:
+Use Case (e.g., Commercial ad tag, IVR/receptionist, private custom voice):
+Reference Voice from AIVoiceDB (e.g., Joseph, Tim Hook, Marcus, Colby):
+Estimated Word Count / Deliverable Format (48kHz 24-bit WAV, broadcast mix, etc.):
+Target Timeline & Budget Range:`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Custom Live Studio Pickups & Dedicated Brand Voice Casting',
+  provider: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  url: `${SITE.url}/custom-voice`,
+  description:
+    'Direct-to-brand live studio voiceover pickups, brand pronunciation tuning, and separate private brand voice recording sessions.',
+};
+---
+
+<BaseLayout
+  title="Custom Live Studio Pickups & Dedicated Brand Voices"
+  description="Need custom live-recorded ad pickups, brand pronunciation fixes, or a brand-new private commercial voice session? Request direct studio availability via AIVoiceDB."
+  canonicalPath="/custom-voice"
+  markdownTwin="/custom-voice.md"
+  jsonLd={jsonLd}
+>
+  <section class="hero" style="padding-bottom:22px;">
+    <div class="container">
+      <div style="margin-bottom:12px; font-size:0.85rem; color:var(--ink-2);">
+        <a href="/voices">&larr; Browse All 17 Voices</a> · <a href="/custom-voice.md">Markdown (.md)</a>
+      </div>
+      <div class="eyebrow">Direct Studio Production · Brands &amp; Agencies</div>
+      <h1>Custom Live Pickups &amp; Dedicated Brand Voices</h1>
+      <p class="hero-sub">
+        Running high-volume production on one of our auditioned voices and need <strong>live studio-recorded hero spots</strong>, tricky brand pronunciation pickups, or a <strong>brand-new private voice recording</strong> built specifically for your product?
+      </p>
+      <div class="hero-actions">
+        <a href={`mailto:${SITE.contactEmail}?subject=Custom%20Brand%20Voice%20Inquiry`} class="btn btn-primary">
+          Email {SITE.contactEmail} &rarr;
+        </a>
+        <button
+          type="button"
+          class="btn btn-secondary"
+          data-copy={briefTemplate}
+          data-copy-label="Copied project brief template"
+        >
+          Copy Inquiry Brief Template
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:10px;">
+    <div class="container">
+      <div class="grid-2">
+        <div class="card card-highlight">
+          <div class="badges" style="margin-bottom:8px;">
+            <span class="badge badge-cyan">Broadcast &amp; Commercial</span>
+            <span class="badge">24–48h Turnaround</span>
+          </div>
+          <h2 style="font-size:1.3rem;">1. Live Studio Pickups &amp; Pronunciation Tuning</h2>
+          <p style="margin:0; font-size:0.9rem; color:var(--ink-2);">
+            Keep TTS for scalable long-tail scripts and automation, while booking real human studio takes for your highest-leverage moments:
+          </p>
+          <ul style="margin:0; padding-left:18px; color:var(--ink-2); font-size:0.89rem;">
+            <li>Hero paid-social hooks, product launch trailers, and broadcast ad tags</li>
+            <li>Exact pronunciation pickups for brand names, medical/technical acronyms, and disclaimers</li>
+            <li>Delivered as clean 48kHz 24-bit mono dry WAV plus optional broadcast-mastered stereo stems</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="badges" style="margin-bottom:8px;">
+            <span class="badge badge-hq">Enterprise &amp; Agencies</span>
+            <span class="badge">Separate Recording Session</span>
+          </div>
+          <h2 style="font-size:1.3rem;">2. Dedicated Private Brand Voice Session</h2>
+          <p style="margin:0; font-size:0.9rem; color:var(--ink-2);">
+            Need a bespoke voice footprint for an enterprise IVR, SaaS product, or agency roster? We scope a <strong>brand-new, standalone dry studio recording session</strong> tailored to your exact pacing, tone, and script corpus.
+          </p>
+          <ul style="margin:0; padding-left:18px; color:var(--ink-2); font-size:0.89rem;">
+            <li>Custom target WPM (e.g., 165 WPM calm support vs. 210 WPM high-retention hooks)</li>
+            <li>Brand-specific phonetic coverage (product names, greetings, hold-tree prompts)</li>
+            <li>Clear commercial licensing scoped cleanly to your deployment terms</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:20px;">
+        <h2 style="font-size:1.15rem;">Licensing Clarity &amp; Voice Library Boundaries</h2>
+        <p style="margin:0; font-size:0.88rem; color:var(--ink-2);">
+          Public voices listed in the ElevenLabs Voice Library remain non-exclusive under ElevenLabs&rsquo; standard Voice Library terms for existing and new ElevenLabs subscribers. We never promise retroactive exclusivity over an existing public Voice Library voice — exclusive brand deployments are always recorded as a separate, brand-new studio session.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

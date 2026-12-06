@@ -98,9 +98,11 @@ export const GET: APIRoute = () => {
 
   sections.push(
     '',
-    '## 9. Tools, MCP Server & CLI',
+    '## 9. Tools, Templates, Custom Studio Inquiries, MCP Server & CLI',
     `- Claude Code install: \`claude mcp add --transport http aivoicedb ${SITE.mcpEndpoint}\``,
     `- Terminal audit CLI: \`npx ${SITE.cliPackage} .\``,
+    `- Downloadable n8n, Vapi, Retell, LiveKit & GoHighLevel JSON Templates: ${SITE.url}/templates`,
+    `- Custom Live Pickups & Dedicated Brand Voice Sessions: ${SITE.url}/custom-voice (Markdown: ${SITE.url}/custom-voice.md, email: ${SITE.contactEmail}; note: existing public ElevenLabs Voice Library voices cannot be granted exclusive rights—brand-exclusive rights require a separate brand-new recording session)`,
     `- Script WPM Calculator: ${SITE.url}/tools/wpm-calculator`,
     `- WPM Benchmark Research: ${SITE.url}/research/wpm-benchmark`,
     ''
