@@ -40,6 +40,7 @@ include: /guides/
 include: /tools/
 include: /research/
 include: /templates
+include: /custom-voice
 include: /mcp
 markdown: Voice, replacement, guide, sound, platform, and benchmark pages have plain Markdown twins at <page>.md
 index: ${SITE.url}/llms.txt

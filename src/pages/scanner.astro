@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { RETIRING_VOICES, LEGACY_PREMADE_VOICES } from '../data/retiring-voices';
 import { VOICE_BY_SLUG } from '../data/voices';
-import { SITE } from '../data/site';
+import { SITE, AFFILIATES, partnerRel } from '../data/site';
 
 const scannerDataset = [
   ...RETIRING_VOICES.map((r) => ({
@@ -62,6 +62,19 @@ const scannerDataset = [
       <p class="hero-sub">
         Paste any code file, <span class="mono">.env</span>, Vapi/Retell config, or n8n workflow JSON. Instantly spots all <strong>19 retiring Dec 31 Default Voice IDs</strong> + <strong>9 legacy premade IDs</strong>, outputs drop-in official Infinity replacements, and lets you audition curated Voice Library upgrades inline.
       </p>
+      <div class="hero-actions">
+        <a href="/dec-31" class="btn btn-secondary">All 19 Dec 31 Swaps</a>
+        <a href="/templates" class="btn btn-secondary">Download Dec-31 Safe Templates</a>
+        <a
+          href={AFFILIATES.elevenlabs.url}
+          target="_blank"
+          rel={partnerRel(AFFILIATES.elevenlabs)}
+          class="btn btn-secondary"
+          data-affiliate-key="elevenlabs"
+        >
+          {AFFILIATES.elevenlabs.cta}
+        </a>
+      </div>
     </div>
   </section>
 

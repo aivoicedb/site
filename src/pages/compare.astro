@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { VOICES } from '../data/voices';
+import { AFFILIATES, partnerRel } from '../data/site';
 
 const publicCompareVoices = VOICES.map(({ catalogRank: _r, ...rest }) => rest);
 ---
@@ -20,6 +21,15 @@ const publicCompareVoices = VOICES.map(({ catalogRank: _r, ...rest }) => rest);
       <div class="hero-actions">
         <button type="button" class="btn btn-primary" id="play-sequence-btn">▶ Play All Selected Back-to-Back</button>
         <button type="button" class="btn btn-secondary" id="copy-share-url-btn">Copy Shareable Audition Link</button>
+        <a
+          href={AFFILIATES.elevenlabs.url}
+          target="_blank"
+          rel={partnerRel(AFFILIATES.elevenlabs)}
+          class="btn btn-secondary"
+          data-affiliate-key="elevenlabs"
+        >
+          {AFFILIATES.elevenlabs.cta}
+        </a>
       </div>
     </div>
   </section>

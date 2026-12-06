@@ -206,6 +206,30 @@ export const TEMPLATES: WorkflowTemplate[] = [
 }`,
   },
   {
+    slug: 'viral-shorts-audio-kit',
+    platform: 'CapCut / Shorts / TikTok',
+    title: 'Viral Shorts Audio & WPM Pacing Kit (Tim Hook, Marcus, Nathan + CapCut EQ)',
+    description:
+      'Complete JSON pacing & loudness reference for faceless Shorts/Reels/TikTok: exact 15s/30s/45s/58s word counts at measured WPM, -14 LUFS CapCut/DaVinci voice chain, and official Infinity free-tier fallbacks.',
+    recommendedVoiceSlug: 'tim-hook',
+    infinityFallbackName: 'Lawrence - Bright and Informative',
+    infinityFallbackId: 'ktkP7Nsj67dw2zcplQYt',
+    language: 'json',
+    downloadUrl: '/downloads/viral-shorts-audio-kit.json',
+    downloadFilename: 'viral-shorts-audio-kit.json',
+    code: `{
+  "kit": "Viral Shorts Audio & WPM Pacing Kit (Dec-31 Safe)",
+  "target_loudness_lufs": -14,
+  "music_bed_ducking_db": -22,
+  "voices": {
+    "shorts_hook_215wpm": "apOzcbHULxCnvWfHPd41",
+    "explainer_206wpm":   "egdQA558M1sKeWXK6DIf",
+    "comedy_169wpm":      "g2W4HAjKvdW93AmsjsOx"
+  },
+  "word_counts_for_58s": { "Tim Hook": 208, "Marcus": 199, "Nathan": 163 }
+}`,
+  },
+  {
     slug: 'livekit-python-agent',
     platform: 'LiveKit Agents (Python)',
     title: 'LiveKit Voice Agent with ElevenLabs Flash v2.5',
