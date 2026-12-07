@@ -61,6 +61,31 @@ export const TEMPLATES: WorkflowTemplate[] = [
 }`,
   },
   {
+    slug: 'n8n-shorts-production-pipeline',
+    platform: 'n8n',
+    title: 'n8n Multi-App Shorts Production Pipeline (Sheets + OpenAI + ElevenLabs v4 + Drive + Slack)',
+    description:
+      'End-to-end 12-node n8n production workflow: polls a Google Sheets queue, drafts spoken hooks with OpenAI, enforces a 215 WPM (<= 58s) pacing guard, renders ElevenLabs v4 MP3s (Tim Hook HQ or Lawrence Infinity free tier), uploads to Google Drive, logs status back to Sheets, and alerts Slack.',
+    recommendedVoiceSlug: 'tim-hook',
+    infinityFallbackName: 'Lawrence - Bright and Informative',
+    infinityFallbackId: 'ktkP7Nsj67dw2zcplQYt',
+    language: 'json',
+    downloadUrl: '/downloads/n8n/n8n-shorts-production-pipeline-tim-hook.json',
+    downloadFilename: 'n8n-shorts-production-pipeline-tim-hook.json',
+    code: `{
+  "pipeline": "Google Sheets -> OpenAI -> 215 WPM Pacing Guard -> ElevenLabs v4 -> Google Drive -> Sheets + Slack",
+  "nodes": 12,
+  "stickyNotes": 6,
+  "config": {
+    "elevenlabs_voice_id": "apOzcbHULxCnvWfHPd41",
+    "elevenlabs_model_id": "eleven_v4",
+    "target_wpm": 215,
+    "max_seconds": 58,
+    "free_tier_infinity_fallback": "ktkP7Nsj67dw2zcplQYt"
+  }
+}`,
+  },
+  {
     slug: 'n8n-shorts-tts-node',
     platform: 'n8n',
     title: 'n8n Automated YouTube Shorts Hook Workflow (Tim Hook, 215 WPM)',
