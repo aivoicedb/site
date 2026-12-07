@@ -59,7 +59,7 @@ const jsonLd = {
       <h1>{platform.title}</h1>
       <p class="hero-sub">{platform.headline}</p>
       <div class="hero-actions">
-        <a href={`/compare?voices=${compareSlugs}`} class="btn btn-primary">Compare {platform.platformName} Picks &rarr;</a>
+        <a href={`/compare?voices=${compareSlugs}`} rel="nofollow" class="btn btn-primary">Compare {platform.platformName} Picks &rarr;</a>
         <a href="/scanner" class="btn btn-amber">Scan Config for Retiring IDs</a>
         {showDistinctPlatformPartner && platformPartner && (
           <a

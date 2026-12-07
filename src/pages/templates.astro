@@ -60,9 +60,9 @@ import { AFFILIATES, SITE, partnerRel } from '../data/site';
           {AFFILIATES.elevenlabs.cta}
         </a>
       </div>
-      {AFFILIATES.elevenlabs.isAffiliate && (
+      {(AFFILIATES.elevenlabs.isAffiliate || AFFILIATES.gohighlevel.isAffiliate || AFFILIATES.vapi.isAffiliate) && (
         <p style="margin:8px 0 0; font-size:0.76rem; color:var(--text-dim);">
-          Disclosure: ElevenLabs signup link above is an organic partner link at no extra cost to you.
+          Disclosure: External platform signup links on this page may be organic partner links at no extra cost to you.
         </p>
       )}
     </div>
@@ -102,6 +102,28 @@ import { AFFILIATES, SITE, partnerRel } from '../data/site';
                 >
                   Copy Template
                 </button>
+                {tpl.slug === 'gohighlevel-dec31-receptionist' && (
+                  <a
+                    href={AFFILIATES.gohighlevel.url}
+                    target="_blank"
+                    rel={partnerRel(AFFILIATES.gohighlevel)}
+                    class="btn btn-secondary btn-sm"
+                    data-affiliate-key="gohighlevel"
+                  >
+                    {AFFILIATES.gohighlevel.cta}
+                  </a>
+                )}
+                {tpl.slug === 'vapi-support-agent' && (
+                  <a
+                    href={AFFILIATES.vapi.url}
+                    target="_blank"
+                    rel={partnerRel(AFFILIATES.vapi)}
+                    class="btn btn-secondary btn-sm"
+                    data-affiliate-key="vapi"
+                  >
+                    {AFFILIATES.vapi.cta}
+                  </a>
+                )}
                 {v && <a href={`/voices/${v.slug}`} class="btn btn-secondary btn-sm">Audition {v.shortName}</a>}
               </div>
             </div>

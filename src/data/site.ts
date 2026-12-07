@@ -11,7 +11,7 @@ export const SITE = {
   contactEmail: 'hello@aivoicedb.com',
   cutoffDate: '2026-12-31',
   cutoffLabel: 'December 31, 2026',
-  lastVerified: '2026-12-06',
+  lastVerified: '2026-12-07',
   indexNowKey: 'aivoicedb-indexnow-20261204-key',
 } as const;
 

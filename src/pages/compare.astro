@@ -81,12 +81,12 @@ const publicCompareVoices = VOICES.map(({ catalogRank: _r, ...rest }) => rest);
         return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
       }
 
-      function render() {
+      function render(shouldSyncUrl = false) {
         chips.forEach((c) => {
           const sl = c.getAttribute('data-pick-slug');
           c.classList.toggle('active', selected.includes(sl));
         });
-        syncUrl();
+        if (shouldSyncUrl) syncUrl();
 
         grid.innerHTML = selected
           .map((slug) => {
@@ -147,7 +147,7 @@ const publicCompareVoices = VOICES.map(({ catalogRank: _r, ...rest }) => rest);
             if (selected.length >= 4) selected = [...selected.slice(1), slug];
             else selected = [...selected, slug];
           }
-          render();
+          render(true);
         });
       });
 
