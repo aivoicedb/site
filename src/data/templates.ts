@@ -14,6 +14,47 @@ export interface WorkflowTemplate {
 
 export const TEMPLATES: WorkflowTemplate[] = [
   {
+    slug: 'n8n-elevenlabs-dec31-audit-scanner',
+    platform: 'n8n (DevOps + AI Agent)',
+    title: 'n8n ElevenLabs Dec-31 Legacy Voice Audit & AI Migration Scanner (n8n API + GitHub + Slack)',
+    description:
+      '25-node automated migration scanner: audits every workflow in your n8n instance and optional GitHub repo against live dec-31.json retirement data, drafts structured AI Agent migration plans, opens GitHub Issues + Slack/Gmail alerts for active production hits, logs inactive drafts to Sheets, and includes an Error Trigger.',
+    recommendedVoiceSlug: 'tim-hook',
+    infinityFallbackName: 'Lawrence - Bright and Informative',
+    infinityFallbackId: 'ktkP7Nsj67dw2zcplQYt',
+    language: 'json',
+    downloadUrl: '/downloads/n8n/n8n-elevenlabs-dec31-voice-audit-scanner.json',
+    downloadFilename: 'n8n-elevenlabs-dec31-voice-audit-scanner.json',
+    code: `{
+  "workflow": "ElevenLabs Dec-31 Legacy Voice Audit & AI Migration Planner",
+  "nodes": 25,
+  "stickyNotes": 7,
+  "sources": ["n8n API (workflow:getAll)", "GitHub Code Search", "https://aivoicedb.com/dec-31.json"],
+  "outputs": ["GitHub Migration Issue", "Slack Urgent Alert", "Gmail Ops Summary", "Google Sheets Audit_Log", "Error Trigger"]
+}`,
+  },
+  {
+    slug: 'n8n-voice-ai-post-call-router',
+    platform: 'n8n (ElevenLabs + Vapi + GoHighLevel)',
+    title: 'n8n Multi-Platform AI Receptionist Post-Call Router, Lead Scorer & Callback Voicemail System',
+    description:
+      '24-node production agency workflow unifying ElevenLabs Conversational AI, Vapi, and GoHighLevel Voice AI post-call webhooks with secret validation, Call_ID deduplication, OpenAI AI Agent lead scoring, Google Calendar booking, Slack/Gmail routing, ElevenLabs Flash v2.5 callback voicemail MP3 generation, and Error Trigger alerting.',
+    recommendedVoiceSlug: 'joseph',
+    infinityFallbackName: 'Eddie - Natural and Helpful',
+    infinityFallbackId: 'l7kNoIfnJKPg7779LI2t',
+    language: 'json',
+    downloadUrl: '/downloads/n8n/n8n-voice-ai-post-call-receptionist-router.json',
+    downloadFilename: 'n8n-voice-ai-post-call-receptionist-router.json',
+    code: `{
+  "workflow": "Multi-Platform Voice AI Post-Call Router (ElevenLabs + Vapi + GoHighLevel)",
+  "nodes": 24,
+  "stickyNotes": 6,
+  "callback_voice_id": "8fcyCHOzlKDlxh1InJSf",
+  "free_tier_infinity_voice_id": "l7kNoIfnJKPg7779LI2t",
+  "routes": ["hot_lead -> Slack + Gmail", "appointment -> Google Calendar + Gmail", "support_escalation -> ElevenLabs MP3 + Slack"]
+}`,
+  },
+  {
     slug: 'vapi-support-agent',
     platform: 'Vapi AI',
     title: 'Vapi Inbound Support Assistant (Flash v2.5, Dec-31 Safe)',
