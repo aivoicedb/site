@@ -14,6 +14,28 @@ export interface WorkflowTemplate {
 
 export const TEMPLATES: WorkflowTemplate[] = [
   {
+    slug: 'n8n-elevenlabs-voice-migration-casting-agent',
+    platform: 'n8n 3.0 (AI Agent + Live MCP)',
+    title: 'n8n Autonomous ElevenLabs Voice Migration & Casting Agent (Live MCP + Dec-31 Auditor)',
+    description:
+      '31-node, 1-credential n8n 3.0 AI Agent workflow: accepts Chat Hub prompts (4 starter prompts) or REST Webhook JSON, runs deterministic Dec-31 retirement pre-scans, connects to live AIVoiceDB Streamable HTTP MCP tools + JSON catalogs + JS WPM calculator with 10-turn memory, auto-fixing JSON schema guard, n8n Data Table audit logging, 5-way SLA verdict routing, and 3x retry error recovery.',
+    recommendedVoiceSlug: 'tim-hook',
+    infinityFallbackName: 'Lawrence - Bright and Informative',
+    infinityFallbackId: 'ktkP7Nsj67dw2zcplQYt',
+    language: 'json',
+    downloadUrl: '/downloads/n8n/n8n-elevenlabs-voice-migration-casting-agent.json',
+    downloadFilename: 'n8n-elevenlabs-voice-migration-casting-agent.json',
+    code: `{
+  "workflow": "Autonomous ElevenLabs Voice Migration & Casting Agent (MCP + Dec-31 Auditor)",
+  "n8nCompatibility": "3.0+ (verified on n8n 3.5.5)",
+  "nodes": 31,
+  "stickyNotes": 11,
+  "credentialsRequired": ["OpenAI API (MCP, catalogs, WPM tool & Data Table require zero external API keys)"],
+  "mcpEndpoint": "https://aivoicedb.com/mcp",
+  "verdictRoutes": ["MIGRATE_NOW", "RECOMMEND_VOICES", "SAFE_VERIFIED", "INFO", "Fallback Review"]
+}`,
+  },
+  {
     slug: 'n8n-elevenlabs-dec31-audit-scanner',
     platform: 'n8n (DevOps + AI Agent)',
     title: 'n8n ElevenLabs Dec-31 Legacy Voice Audit & AI Migration Scanner (n8n API + GitHub + Slack)',
