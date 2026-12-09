@@ -28,7 +28,7 @@ export const TEMPLATES: WorkflowTemplate[] = [
     code: `{
   "workflow": "ElevenLabs Dec-31 Legacy Voice Audit & AI Migration Planner",
   "nodes": 25,
-  "stickyNotes": 7,
+  "stickyNotes": 11,
   "sources": ["n8n API (workflow:getAll)", "GitHub Code Search", "https://aivoicedb.com/dec-31.json"],
   "outputs": ["GitHub Migration Issue", "Slack Urgent Alert", "Gmail Ops Summary", "Google Sheets Audit_Log", "Error Trigger"]
 }`,
@@ -38,7 +38,7 @@ export const TEMPLATES: WorkflowTemplate[] = [
     platform: 'n8n (ElevenLabs + Vapi + GoHighLevel)',
     title: 'n8n Multi-Platform AI Receptionist Post-Call Router, Lead Scorer & Callback Voicemail System',
     description:
-      '24-node production agency workflow unifying ElevenLabs Conversational AI, Vapi, and GoHighLevel Voice AI post-call webhooks with secret validation, Call_ID deduplication, OpenAI AI Agent lead scoring, Google Calendar booking, Slack/Gmail routing, ElevenLabs Flash v2.5 callback voicemail MP3 generation, and Error Trigger alerting.',
+      '25-node production agency workflow unifying ElevenLabs Conversational AI, Vapi, and GoHighLevel Voice AI post-call webhooks with secret validation, Call_ID deduplication, OpenAI AI Agent lead scoring, Google Calendar booking, Slack/Gmail routing, ElevenLabs Flash v2.5 callback voicemail MP3 generation, and Error Trigger alerting.',
     recommendedVoiceSlug: 'joseph',
     infinityFallbackName: 'Eddie - Natural and Helpful',
     infinityFallbackId: 'l7kNoIfnJKPg7779LI2t',
@@ -47,8 +47,8 @@ export const TEMPLATES: WorkflowTemplate[] = [
     downloadFilename: 'n8n-voice-ai-post-call-receptionist-router.json',
     code: `{
   "workflow": "Multi-Platform Voice AI Post-Call Router (ElevenLabs + Vapi + GoHighLevel)",
-  "nodes": 24,
-  "stickyNotes": 6,
+  "nodes": 25,
+  "stickyNotes": 10,
   "callback_voice_id": "8fcyCHOzlKDlxh1InJSf",
   "free_tier_infinity_voice_id": "l7kNoIfnJKPg7779LI2t",
   "routes": ["hot_lead -> Slack + Gmail", "appointment -> Google Calendar + Gmail", "support_escalation -> ElevenLabs MP3 + Slack"]
