@@ -155,7 +155,7 @@ export const GUIDES: BuyerGuide[] = [
     faqs: [
       {
         q: 'What ElevenLabs voice replaces Brian for deep dark narration?',
-        a: 'Official free-tier Infinity swap: Sawyer (8dEUmyPMdDdK91vboYih). For paid Voice Library studio polish, audition Jake (ev2kMR9ZJZZsemuogS5u) for smooth dark suspense or Colby (XXxEgZQUteXm4aqJs5PQ) for warm storytelling.',
+        a: 'Official ElevenLabs Infinity replacement: Sawyer (8dEUmyPMdDdK91vboYih; web UI free, paid plan required for Voice Library API calls). For curated studio polish, audition Jake (ev2kMR9ZJZZsemuogS5u) for smooth dark suspense or Colby (XXxEgZQUteXm4aqJs5PQ) for warm storytelling.',
       },
     ],
   },
@@ -569,7 +569,7 @@ export const GUIDES: BuyerGuide[] = [
     category: 'Technical & Migration',
     subtitle: 'Still hardcoding Adam (pNInz6obpgDQGcFmaJgB)? Hear the cleanest 2026 Infinity & HQ upgrades.',
     description:
-      'Complete migration guide for legacy ElevenLabs Adam (pNInz6obpgDQGcFmaJgB): official free-tier Infinity swap Sawyer plus high-retention Voice Library upgrades.',
+      'Complete migration guide for legacy ElevenLabs Adam (pNInz6obpgDQGcFmaJgB): official Infinity (∞) replacement Sawyer plus high-retention Voice Library upgrades.',
     primaryPickSlug: 'tim-hook',
     runnerUpSlugs: ['jake', 'colby', 'marcus'],
     targetAudience: 'Shorts creators, n8n/ShortGPT users, developers migrating legacy Adam scripts',
@@ -580,7 +580,7 @@ export const GUIDES: BuyerGuide[] = [
       'Drop-in 20-char Voice ID swap in code, n8n, and Studio',
     ],
     tips: [
-      'For free-tier OSS code defaults, swap pNInz6obpgDQGcFmaJgB to official Infinity Sawyer (8dEUmyPMdDdK91vboYih).',
+      'For standard code defaults, swap pNInz6obpgDQGcFmaJgB to official Infinity Sawyer (8dEUmyPMdDdK91vboYih; paid plan required for Voice Library API calls).',
       'For Shorts/TikTok channels upgrading off Adam, Tim Hook (apOzcbHULxCnvWfHPd41) and Marcus (egdQA558M1sKeWXK6DIf) dramatically outperform tired stock clones.',
       'For deep resonant narration closer to Adam’s lower register, audition Jake (ev2kMR9ZJZZsemuogS5u) and Colby (XXxEgZQUteXm4aqJs5PQ).',
     ],
@@ -590,7 +590,7 @@ export const GUIDES: BuyerGuide[] = [
     faqs: [
       {
         q: 'Why can’t I find Adam (pNInz6obpgDQGcFmaJgB) in my new ElevenLabs account?',
-        a: 'ElevenLabs phased out legacy premade defaults for newer accounts and is retiring all remaining legacy Default voices on December 31, 2026. Swap free-tier code to Sawyer (8dEUmyPMdDdK91vboYih) or audition Jake, Colby, and Tim Hook.',
+        a: 'ElevenLabs phased out legacy premade defaults for newer accounts and is retiring all remaining legacy Default voices on December 31, 2026. Swap retiring code defaults to official Infinity Sawyer (8dEUmyPMdDdK91vboYih; paid plan required for Voice Library API calls) or audition Jake, Colby, and Tim Hook.',
       },
     ],
   },
@@ -607,12 +607,12 @@ export const GUIDES: BuyerGuide[] = [
     targetAudience: 'Developers migrating older LangChain / Python / n8n tutorials referencing Rachel',
     recommendedModel: 'eleven_v4',
     keyCriteria: [
-      'Free-tier API compatibility via official Infinity Talia (OZ0L6eISlOejga3XjDFt)',
+      'Official ElevenLabs Infinity replacement via Talia (OZ0L6eISlOejga3XjDFt; paid plan required for API calls)',
       'Clean clarity for chatbots, tutorials, and soft narration',
       'Long-term notice period stability (730+ days / Infinity)',
     ],
     tips: [
-      'For a direct calm female free-tier swap, replace 21m00Tcm4TlvDq8ikWAM with official Infinity Talia (OZ0L6eISlOejga3XjDFt).',
+      'For a direct calm female replacement, swap 21m00Tcm4TlvDq8ikWAM to official Infinity Talia (OZ0L6eISlOejga3XjDFt; web UI free, paid plan required for API calls).',
       'For intimate female ASMR/calm apps try Summer (AKwz5NMYNqYa2epAwn6M); for gender-neutral support agents or explainers, Joseph (8fcyCHOzlKDlxh1InJSf) and Marcus (egdQA558M1sKeWXK6DIf) are studio HQ workhorses.',
     ],
     avoidMistakes: [
@@ -621,7 +621,7 @@ export const GUIDES: BuyerGuide[] = [
     faqs: [
       {
         q: 'What is the official replacement ID for ElevenLabs Rachel (21m00Tcm4TlvDq8ikWAM)?',
-        a: 'Use official Infinity Talia (OZ0L6eISlOejga3XjDFt) for a free-tier calm female replacement, or Maisie (QtY3JBOUKEB5xzrRfOKc) for friendly conversational narration.',
+        a: 'Use official Infinity Talia (OZ0L6eISlOejga3XjDFt) for a calm female replacement, or Maisie (QtY3JBOUKEB5xzrRfOKc) for friendly conversational narration (note: Voice Library / Infinity API calls require a paid ElevenLabs plan).',
       },
     ],
   },

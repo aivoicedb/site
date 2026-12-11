@@ -22,10 +22,10 @@ const faqJsonLd = {
     },
     {
       '@type': 'Question',
-      name: 'What are the free-tier safe replacements for retiring ElevenLabs Default voices?',
+      name: 'What are the official replacements for retiring ElevenLabs Default voices, and do they work on the Free API plan?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'ElevenLabs recommends migrating free-tier and open-source defaults to its Infinity (∞) voices (such as Sawyer for Brian, Lawrence for Liam, Talia for Sarah, and Darian for Roger), which carry an infinite notice period.',
+        text: 'ElevenLabs recommends migrating retiring Default voices to its official Infinity (∞) voices (such as Sawyer for Brian, Lawrence for Liam, Talia for Sarah, and Darian for Roger), which carry an infinite notice period. Infinity voices are available on Free accounts in ElevenLabs Studio (web UI), while Voice Library / Infinity API calls require a paid ElevenLabs plan.',
       },
     },
     {
@@ -42,7 +42,7 @@ const faqJsonLd = {
 
 <BaseLayout
   title="ElevenLabs Dec 31, 2026 Default Voice Cutoff — All 19 Replacement Voice IDs"
-  description="Complete migration table for all 19 ElevenLabs Default voices retiring December 31, 2026: official free-tier Infinity replacement IDs, playable audio, paid Voice Library upgrades, and instant code scanner."
+  description="Complete migration table for all 19 ElevenLabs Default voices retiring December 31, 2026: official Infinity (∞) replacement IDs, API plan notes, playable audio, Voice Library upgrades, and instant code scanner."
   canonicalPath="/dec-31"
   markdownTwin="/dec-31.md"
   jsonLd={faqJsonLd}
@@ -52,7 +52,10 @@ const faqJsonLd = {
       <div class="eyebrow eyebrow-amber">Deadline: December 31, 2026 · Complete Migration Table</div>
       <h1>ElevenLabs Dec 31, 2026 Default Voice Retirement Guide</h1>
       <p class="hero-sub">
-        All <strong>19 legacy ElevenLabs Default voices</strong> expire on <strong>December 31, 2026</strong>. Below is every retiring Voice ID mapped to its <strong>official free-tier Infinity (∞) replacement</strong> (safe for free API keys &amp; OSS defaults) alongside auditioned paid Voice Library upgrades.
+        All <strong>19 legacy ElevenLabs Default voices</strong> expire on <strong>December 31, 2026</strong>. Below is every retiring Voice ID mapped to its <strong>official ElevenLabs Infinity (∞) replacement</strong> alongside auditioned Voice Library upgrades.
+      </p>
+      <p style="margin:10px 0 0; font-size:0.84rem; color:var(--text-muted); max-width:780px;">
+        <strong>API plan note:</strong> Infinity (∞) voices carry an infinite notice period and work on Free accounts in the ElevenLabs web UI, but because they are hosted in the Voice Library, calling them over the <strong>ElevenLabs TTS API requires a paid plan</strong> (legacy Default IDs stop working on all plans after Dec 31, 2026).
       </p>
       <div class="hero-actions">
         <a href="/scanner" class="btn btn-amber">Paste &amp; Scan Code / n8n JSON</a>
@@ -83,7 +86,7 @@ const faqJsonLd = {
           <thead>
             <tr>
               <th>Retiring Voice (Cutoff Dec 31)</th>
-              <th>Official Infinity ∞ Swap (Free-Tier Safe)</th>
+              <th>Official Infinity ∞ Replacement</th>
               <th>Audio</th>
               <th>Curated Voice Library Upgrades</th>
               <th>Guide</th>
@@ -158,7 +161,7 @@ const faqJsonLd = {
             <tr>
               <th>Legacy Premade</th>
               <th>Old Voice ID</th>
-              <th>Suggested Free-Tier Infinity Swap</th>
+              <th>Suggested Official Infinity ∞ Swap</th>
               <th>Notes</th>
             </tr>
           </thead>

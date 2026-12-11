@@ -65,7 +65,7 @@ const TOOLS = [
   {
     name: 'check_deprecated_voice_ids',
     description:
-      'Scan code, .env files, n8n JSON, Vapi/Retell configs, or text for any of the 19 ElevenLabs Default Voice IDs retiring on December 31, 2026 (plus 9 legacy premade IDs). Returns line numbers, official free-tier Infinity replacements, patched output, and curated Voice Library upgrades.',
+      'Scan code, .env files, n8n JSON, Vapi/Retell configs, or text for any of the 19 ElevenLabs Default Voice IDs retiring on December 31, 2026 (plus 9 legacy premade IDs). Returns line numbers, official ElevenLabs Infinity (∞) replacements (paid plan required for Voice Library API calls), patched output, and curated Voice Library upgrades.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -77,7 +77,7 @@ const TOOLS = [
   {
     name: 'get_dec31_replacement',
     description:
-      'Look up the official ElevenLabs Infinity (∞) free-tier replacement AND vetted paid Voice Library upgrades for any of the 19 Default voices retiring December 31, 2026 (e.g. "Brian", "Liam", "Sarah", "George", "Roger", "nPczCjzI2devNBz1zQrb").',
+      'Look up the official ElevenLabs Infinity (∞) replacement (web UI free; paid plan required for Voice Library API calls) AND vetted Voice Library upgrades for any of the 19 Default voices retiring December 31, 2026 (e.g. "Brian", "Liam", "Sarah", "George", "Roger", "nPczCjzI2devNBz1zQrb").',
     inputSchema: {
       type: 'object',
       properties: {

@@ -196,7 +196,7 @@ export const PLATFORMS: PlatformGuide[] = [
       'LiveKit and Pipecat apps stream sentences chunk-by-chunk over WebSockets. Joseph and Marcus maintain steady pitch across short streamed fragments without abrupt tonal resets.',
     setupSteps: [
       'Pin model="eleven_flash_v2_5" in your LiveKit/Pipecat ElevenLabs TTS plugin.',
-      'Use official Infinity Eddie (l7kNoIfnJKPg7779LI2t) for open-source free-tier defaults and Joseph (8fcyCHOzlKDlxh1InJSf) for paid production deployments.',
+      'Use official Infinity Eddie (l7kNoIfnJKPg7779LI2t) as the standard Dec-31 replacement default or Joseph (8fcyCHOzlKDlxh1InJSf) for high-volume production support deployments (paid ElevenLabs plan required for Voice Library API calls).',
       'Audit existing repo plugins with npx aivoicedb-audit . before Dec 31, 2026.',
     ],
     codeLabel: 'LiveKit Agents Python Plugin',

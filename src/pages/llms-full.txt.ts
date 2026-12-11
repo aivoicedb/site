@@ -49,7 +49,7 @@ export const GET: APIRoute = () => {
 
   sections.push(
     '## 4. ElevenLabs Dec 31, 2026 Default Voice Retirement Replacements (All 19)',
-    'All 19 legacy ElevenLabs Default voices retire on December 31, 2026. Default open-source and free-tier API code to the official ElevenLabs Infinity (∞) replacement ID, then optionally audition paid Voice Library upgrades.',
+    'All 19 legacy ElevenLabs Default voices retire on December 31, 2026. Migrate retiring defaults to ElevenLabs\' official Infinity (∞) replacement IDs (web UI free; paid plan required for Voice Library API calls), or audition curated Voice Library upgrades.',
     ''
   );
 

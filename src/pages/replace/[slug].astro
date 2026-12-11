@@ -22,8 +22,8 @@ const upgrades = retiring.recommendedUpgradeSlugs
   .filter((v): v is NonNullable<typeof v> => Boolean(v));
 
 const diffSnippet = `- VOICE_ID = "${retiring.voiceId}"  # ${retiring.name} (RETIRES DEC 31, 2026)
-+ VOICE_ID = "${retiring.infinity.voiceId}"  # ${retiring.infinity.name} (Official Infinity ∞ Free-Tier Safe)
-${upgrades[0] ? `# Optional Paid Voice Library upgrade: "${upgrades[0].voiceId}" (${upgrades[0].shortName} — ${upgrades[0].measuredWpm} WPM ${upgrades[0].qualityTier})` : ''}`;
++ VOICE_ID = "${retiring.infinity.voiceId}"  # ${retiring.infinity.name} (Official Infinity ∞ Replacement; paid plan required for API)
+${upgrades[0] ? `# Optional Curated Voice Library upgrade: "${upgrades[0].voiceId}" (${upgrades[0].shortName} — ${upgrades[0].measuredWpm} WPM ${upgrades[0].qualityTier})` : ''}`;
 
 const otherRetiring = RETIRING_VOICES.filter((r) => r.slug !== retiring.slug).slice(0, 8);
 
@@ -41,11 +41,11 @@ const jsonLd = {
     {
       '@type': 'HowToStep',
       name: `Swap code default to official Infinity replacement ${retiring.infinity.name} (${retiring.infinity.voiceId})`,
-      text: `Replace ${retiring.voiceId} with ${retiring.infinity.voiceId} to keep free-tier and paid ElevenLabs API keys working after December 31, 2026.`,
+      text: `Replace ${retiring.voiceId} with ${retiring.infinity.voiceId} (${retiring.infinity.name}, ElevenLabs' official Infinity replacement) before December 31, 2026. Note: Voice Library / Infinity API calls require a paid ElevenLabs plan.`,
     },
     {
       '@type': 'HowToStep',
-      name: 'Optionally audition paid Voice Library upgrades',
+      name: 'Optionally audition curated Voice Library upgrades',
       text: `Compare ${upgrades.map((u) => `${u.shortName} (${u.voiceId})`).join(', ')} side-by-side at ${SITE.url}/replace/${retiring.slug}.`,
     },
   ],
@@ -54,7 +54,7 @@ const jsonLd = {
 
 <BaseLayout
   title={`ElevenLabs ${retiring.name} Replacement (${retiring.voiceId}) — Dec 31, 2026 Cutoff`}
-  description={`ElevenLabs ${retiring.name} (${retiring.voiceId}) retires Dec 31, 2026. Official free-tier Infinity swap: ${retiring.infinity.name} (${retiring.infinity.voiceId}) plus auditioned paid Voice Library upgrades.`}
+  description={`ElevenLabs ${retiring.name} (${retiring.voiceId}) retires Dec 31, 2026. Official Infinity (∞) replacement: ${retiring.infinity.name} (${retiring.infinity.voiceId}) plus auditioned Voice Library upgrades.`}
   canonicalPath={`/replace/${retiring.slug}`}
   markdownTwin={`/replace/${retiring.slug}.md`}
   jsonLd={jsonLd}
@@ -68,13 +68,13 @@ const jsonLd = {
       <div class="eyebrow eyebrow-amber">Retiring Dec 31, 2026 · Old ID: {retiring.voiceId}</div>
       <h1>Best Replacements for ElevenLabs “{retiring.name}”</h1>
       <p class="hero-sub">
-        <strong>{retiring.name}</strong> (<span class="mono">{retiring.voiceId}</span> — {retiring.accent} {retiring.gender}, {retiring.originalVibe}) stops working on <strong>December 31, 2026</strong>. Here is the exact official Infinity free-tier swap plus vetted Voice Library upgrades you can audition immediately.
+        <strong>{retiring.name}</strong> (<span class="mono">{retiring.voiceId}</span> — {retiring.accent} {retiring.gender}, {retiring.originalVibe}) stops working on <strong>December 31, 2026</strong>. Here is the official ElevenLabs Infinity (∞) replacement (web UI free; paid plan required for Voice Library API calls) plus vetted Voice Library upgrades you can audition immediately.
       </p>
 
       <div class="grid-2" style="margin-top:24px;">
         <div class="card" style="border-color:rgba(16, 185, 129, 0.45); background:rgba(16, 185, 129, 0.05);">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-            <span class="badge badge-hq">Official Free-Tier Safe ∞</span>
+            <span class="badge badge-hq">Official Infinity ∞ Swap</span>
             {retiring.infinity.addsCount && (
               <span class="badge">{formatCount(retiring.infinity.addsCount)} saves</span>
             )}

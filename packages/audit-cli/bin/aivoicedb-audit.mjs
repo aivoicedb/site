@@ -126,7 +126,7 @@ for (const f of findings) {
 }
 
 if (fixMode) {
-  console.log(`Patched ${filesPatched} file(s) with official ElevenLabs Infinity free-tier replacement IDs.`);
+  console.log(`Patched ${filesPatched} file(s) with official ElevenLabs Infinity (∞) replacement IDs.`);
 } else {
   console.log(`Found ${findings.length} deprecated reference(s). Re-run with --fix to swap to official Infinity IDs.`);
   console.log(`Audition paid Voice Library upgrades or connect zero-key MCP: https://aivoicedb.com/mcp\n`);

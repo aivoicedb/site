@@ -9,7 +9,7 @@ export const GET: APIRoute = () => {
     '',
     `Source: ${SITE.url}/dec-31 | JSON: ${SITE.url}/dec-31.json | Scanner: ${SITE.url}/scanner | Zero-Key MCP: ${SITE.mcpEndpoint}`,
     '',
-    'All 19 legacy ElevenLabs Default voices expire on **December 31, 2026**. For open-source defaults and free-tier API keys, migrate to the official Infinity (∞) voice ID first, then optionally offer paid Voice Library upgrades.',
+    'All 19 legacy ElevenLabs Default voices expire on **December 31, 2026**. Migrate retiring defaults to ElevenLabs\' official Infinity (∞) voice IDs (available on Free accounts in ElevenLabs Studio; paid plan required for Voice Library API calls), or audition curated Voice Library upgrades.',
     '',
     '| Retiring Voice | Old Voice ID | Official Infinity ∞ Replacement | New Infinity ID | Auditioned Paid Library Upgrades |',
     '|---|---|---|---|---|',

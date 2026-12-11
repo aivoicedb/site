@@ -50,7 +50,7 @@ export const RETIRING_VOICES: RetiringVoice[] = [
     },
     recommendedUpgradeSlugs: ['jake', 'colby', 'don'],
     migrationNotes:
-      'Brian is one of the most widely hardcoded ElevenLabs IDs across open-source repos and faceless YouTube templates. Swap code defaults to Sawyer (official Infinity free-tier safe) first, then audition Jake or Colby if you want smoother studio polish or warmer storytelling.',
+      'Brian is one of the most widely hardcoded ElevenLabs IDs across open-source repos and faceless YouTube templates. Swap retiring code defaults to Sawyer (official ElevenLabs Infinity replacement; paid plan required for API calls) first, then audition Jake or Colby if you want smoother studio polish or warmer storytelling.',
     honestFitNote:
       'Sawyer is slightly grittier than Brian. Choose Jake for velvet-smooth dark narration (25K+ libraries), Colby for warm grounded storytelling, or Don for fatigue-free multi-hour audiobooks.',
   },
@@ -77,7 +77,7 @@ export const RETIRING_VOICES: RetiringVoice[] = [
     },
     recommendedUpgradeSlugs: ['tim-hook', 'marcus', 'miles'],
     migrationNotes:
-      'Liam powered thousands of automated Shorts pipelines and explainer scripts. Lawrence is the official Infinity drop-in for free-tier API compatibility.',
+      'Liam powered thousands of automated Shorts pipelines and explainer scripts. Lawrence is ElevenLabs\' official permanent Infinity (∞) drop-in replacement (web UI free; paid plan required for Voice Library API calls).',
     honestFitNote:
       'Lawrence leans slightly more instructional than viral-creator. For punchy 3-second Shorts hooks, Tim Hook (215 WPM HQ) hits much harder; for versatile daily explainers, Marcus (206 WPM HQ) is an immediate upgrade.',
   },

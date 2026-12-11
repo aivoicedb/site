@@ -11,7 +11,7 @@ npx aivoicedb-audit .
 # Machine-readable JSON output
 npx aivoicedb-audit . --json
 
-# Auto-replace with ElevenLabs' official free-tier safe Infinity (∞) IDs
+# Auto-replace with ElevenLabs' official Infinity (∞) IDs (paid plan required for Voice Library API calls)
 npx aivoicedb-audit . --fix
 ```
 

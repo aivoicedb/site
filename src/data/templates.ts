@@ -81,7 +81,7 @@ export const TEMPLATES: WorkflowTemplate[] = [
     platform: 'Vapi AI',
     title: 'Vapi Inbound Support Assistant (Flash v2.5, Dec-31 Safe)',
     description:
-      'Drop-in Vapi assistant voice block pre-tuned for low-latency cellular clarity using Joseph (415M+ chars/yr) with Eddie Infinity free-tier fallback documented.',
+      'Drop-in Vapi assistant voice block pre-tuned for low-latency cellular clarity using Joseph (415M+ chars/yr) with Eddie Infinity (∞) baseline documented.',
     recommendedVoiceSlug: 'joseph',
     infinityFallbackName: 'Eddie - Natural and Helpful',
     infinityFallbackId: 'l7kNoIfnJKPg7779LI2t',
@@ -128,7 +128,7 @@ export const TEMPLATES: WorkflowTemplate[] = [
     platform: 'n8n',
     title: 'n8n Multi-App Shorts Production Pipeline (Sheets + OpenAI + ElevenLabs v4 + Drive + Slack)',
     description:
-      'End-to-end 12-node n8n production workflow: polls a Google Sheets queue, drafts spoken hooks with OpenAI, enforces a 215 WPM (<= 58s) pacing guard, renders ElevenLabs v4 MP3s (Tim Hook HQ or Lawrence Infinity free tier), uploads to Google Drive, logs status back to Sheets, and alerts Slack.',
+      'End-to-end 12-node n8n production workflow: polls a Google Sheets queue, drafts spoken hooks with OpenAI, enforces a 215 WPM (<= 58s) pacing guard, renders ElevenLabs v4 MP3s (Tim Hook HQ or Lawrence Infinity baseline), uploads to Google Drive, logs status back to Sheets, and alerts Slack.',
     recommendedVoiceSlug: 'tim-hook',
     infinityFallbackName: 'Lawrence - Bright and Informative',
     infinityFallbackId: 'ktkP7Nsj67dw2zcplQYt',
@@ -298,7 +298,7 @@ export const TEMPLATES: WorkflowTemplate[] = [
     platform: 'CapCut / Shorts / TikTok',
     title: 'Viral Shorts Audio & WPM Pacing Kit (Tim Hook, Marcus, Nathan + CapCut EQ)',
     description:
-      'Complete JSON pacing & loudness reference for faceless Shorts/Reels/TikTok: exact 15s/30s/45s/58s word counts at measured WPM, -14 LUFS CapCut/DaVinci voice chain, and official Infinity free-tier fallbacks.',
+      'Complete JSON pacing & loudness reference for faceless Shorts/Reels/TikTok: exact 15s/30s/45s/58s word counts at measured WPM, -14 LUFS CapCut/DaVinci voice chain, and official ElevenLabs Infinity (∞) baseline alternatives.',
     recommendedVoiceSlug: 'tim-hook',
     infinityFallbackName: 'Lawrence - Bright and Informative',
     infinityFallbackId: 'ktkP7Nsj67dw2zcplQYt',
@@ -330,7 +330,7 @@ export const TEMPLATES: WorkflowTemplate[] = [
     code: `import os
 from livekit.plugins import elevenlabs
 
-# Free-tier safe Infinity default: "l7kNoIfnJKPg7779LI2t" (Eddie)
+# Official ElevenLabs Infinity default: "l7kNoIfnJKPg7779LI2t" (Eddie; paid plan required for Voice Library API calls)
 # Paid Voice Library HQ upgrade:  "8fcyCHOzlKDlxh1InJSf" (Joseph - Customer Support)
 VOICE_ID = os.getenv("ELEVENLABS_VOICE_ID", "8fcyCHOzlKDlxh1InJSf")
 
@@ -361,7 +361,7 @@ data:
   media_player_entity_id: media_player.living_room_speaker
   message: "Front door unlocked and evening lights set."
   options:
-    # Free-tier Infinity replacement for Brian: 8dEUmyPMdDdK91vboYih (Sawyer)
+    # Official Infinity replacement for Brian: 8dEUmyPMdDdK91vboYih (Sawyer; paid plan required for API)
     # Upbeat HQ Voice Library option:           egdQA558M1sKeWXK6DIf (Marcus)
     voice: "egdQA558M1sKeWXK6DIf"`,
   },
@@ -378,7 +378,7 @@ data:
     code: `import { ElevenLabsClient } from '@elevenlabs/elevenlabs-js';
 
 export const VOICES = {
-  // Official ElevenLabs Infinity free-tier defaults (Dec 31, 2026 safe)
+  // Official ElevenLabs Infinity defaults (Dec 31, 2026 safe; paid plan required for Voice Library API calls)
   brian: '8dEUmyPMdDdK91vboYih',   // Sawyer (replaces nPczCjzI2devNBz1zQrb)
   liam:  'ktkP7Nsj67dw2zcplQYt',   // Lawrence (replaces TX3LPaxmHKxFdv7VOQHJ)
   sarah: 'OZ0L6eISlOejga3XjDFt',   // Talia (replaces EXAVITQu4vr4xnSDxMaL)
