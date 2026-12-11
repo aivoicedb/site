@@ -18,7 +18,7 @@ export const TEMPLATES: WorkflowTemplate[] = [
     platform: 'n8n 3.0 (AI Agent + Live MCP)',
     title: 'n8n Autonomous ElevenLabs Voice Migration & Casting Agent (Live MCP + Dec-31 Auditor)',
     description:
-      '31-node, 1-credential n8n 3.0 AI Agent workflow: accepts Chat Hub prompts (4 starter prompts) or REST Webhook JSON, runs deterministic Dec-31 retirement pre-scans, connects to live AIVoiceDB Streamable HTTP MCP tools + JSON catalogs + JS WPM calculator with 10-turn memory, auto-fixing JSON schema guard, n8n Data Table audit logging, 5-way SLA verdict routing, and 3x retry error recovery.',
+      '31-node, 1-credential n8n 3.0 AI Agent workflow: accepts interactive Chat Trigger prompts or REST Webhook JSON, runs deterministic Dec-31 retirement pre-scans, connects to live AIVoiceDB Streamable HTTP MCP tools + JSON catalogs + JS WPM calculator with 10-turn memory, auto-fixing JSON schema guard, n8n Data Table audit logging, 5-way SLA verdict routing, and 3x retry error recovery.',
     recommendedVoiceSlug: 'tim-hook',
     infinityFallbackName: 'Lawrence - Bright and Informative',
     infinityFallbackId: 'ktkP7Nsj67dw2zcplQYt',
